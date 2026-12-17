@@ -1,0 +1,2183 @@
+[
+  {
+    "file": "corrupt_empty.jpg",
+    "category": "corrupted",
+    "expect_failure": true,
+    "status": "failed",
+    "error_code": "empty_file",
+    "error": "The file is empty.",
+    "total_s": 0.0
+  },
+  {
+    "file": "corrupt_fake.xlsx",
+    "category": "corrupted",
+    "expect_failure": true,
+    "status": "failed",
+    "error_code": "corrupted_file",
+    "error": "File content does not match a valid .xlsx file (corrupted or mislabelled).",
+    "total_s": 0.0
+  },
+  {
+    "file": "corrupt_random.png",
+    "category": "corrupted",
+    "expect_failure": true,
+    "status": "failed",
+    "error_code": "corrupted_file",
+    "error": "File content does not match a valid .png file (corrupted or mislabelled).",
+    "total_s": 0.0
+  },
+  {
+    "file": "corrupt_truncated.pdf",
+    "category": "corrupted",
+    "expect_failure": true,
+    "status": "failed",
+    "error_code": "corrupted_file",
+    "error": "Could not open PDF: Failed to open file 'eval/dataset/corrupt_truncated.pdf' as type pdf.",
+    "total_s": 0.002
+  },
+  {
+    "file": "digital_l0_0.pdf",
+    "category": "digital_pdf",
+    "expect_failure": false,
+    "status": "ok",
+    "parse_s": 0.004,
+    "pages": 1,
+    "ocr_pages": 0,
+    "ocr_conf": null,
+    "method": "heuristic",
+    "data": {
+      "invoice_number": "INV/2026/1007",
+      "invoice_date": "2026-02-05",
+      "supplier_name": "Northwind Traders",
+      "customer_name": "Green Valley School",
+      "subtotal": 3745.67,
+      "tax": 561.85,
+      "total": 4307.52,
+      "currency": "GBP",
+      "line_items": [
+        {
+          "description": "Nitrile gloves (100 pcs)",
+          "quantity": 12.0,
+          "unit_price": 293.62,
+          "amount": 3523.44
+        },
+        {
+          "description": "Toner cartridge HP 26A",
+          "quantity": 1.0,
+          "unit_price": 165.83,
+          "amount": 165.83
+        },
+        {
+          "description": "Wheelchair cushion",
+          "quantity": 3.0,
+          "unit_price": 18.8,
+          "amount": 56.4
+        }
+      ]
+    },
+    "confidence": {
+      "invoice_number": 0.9,
+      "invoice_date": 0.55,
+      "supplier_name": 0.6,
+      "customer_name": 0.85,
+      "subtotal": 0.95,
+      "tax": 0.95,
+      "total": 0.95,
+      "currency": 0.9
+    },
+    "issues": [
+      "low_confidence"
+    ],
+    "error_issues": [],
+    "total_s": 0.007,
+    "field_results": {
+      "invoice_number": true,
+      "invoice_date": true,
+      "supplier_name": true,
+      "customer_name": true,
+      "subtotal": true,
+      "tax": true,
+      "total": true,
+      "currency": true
+    },
+    "items": "3/3 (extracted 3)"
+  },
+  {
+    "file": "digital_l0_1.pdf",
+    "category": "digital_pdf",
+    "expect_failure": false,
+    "status": "ok",
+    "parse_s": 0.002,
+    "pages": 1,
+    "ocr_pages": 0,
+    "ocr_conf": null,
+    "method": "heuristic",
+    "data": {
+      "invoice_number": "INV/2026/1014",
+      "invoice_date": "2026-10-13",
+      "supplier_name": "Riverside Medical Supply",
+      "customer_name": "Hillview Elderly Care",
+      "subtotal": 717.1,
+      "tax": 35.86,
+      "total": 752.96,
+      "currency": "BDT",
+      "line_items": [
+        {
+          "description": "Toner cartridge HP 26A",
+          "quantity": 1.0,
+          "unit_price": 426.46,
+          "amount": 426.46
+        },
+        {
+          "description": "Delivery charge",
+          "quantity": 12.0,
+          "unit_price": 24.22,
+          "amount": 290.64
+        }
+      ]
+    },
+    "confidence": {
+      "invoice_number": 0.9,
+      "invoice_date": 0.8,
+      "supplier_name": 0.6,
+      "customer_name": 0.85,
+      "subtotal": 0.95,
+      "tax": 0.95,
+      "total": 0.95,
+      "currency": 0.9
+    },
+    "issues": [],
+    "error_issues": [],
+    "total_s": 0.002,
+    "field_results": {
+      "invoice_number": true,
+      "invoice_date": true,
+      "supplier_name": true,
+      "customer_name": true,
+      "subtotal": true,
+      "tax": true,
+      "total": true,
+      "currency": true
+    },
+    "items": "2/2 (extracted 2)"
+  },
+  {
+    "file": "digital_l1_0.pdf",
+    "category": "digital_pdf",
+    "expect_failure": false,
+    "status": "ok",
+    "parse_s": 0.002,
+    "pages": 1,
+    "ocr_pages": 0,
+    "ocr_conf": null,
+    "method": "heuristic",
+    "data": {
+      "invoice_number": "INV-01021",
+      "invoice_date": "2026-05-05",
+      "supplier_name": "Summit Facility Care",
+      "customer_name": "Sunrise Clinic",
+      "subtotal": 9558.3,
+      "tax": 716.87,
+      "total": 10275.17,
+      "currency": "EUR",
+      "line_items": [
+        {
+          "description": "Monthly cleaning service",
+          "quantity": 1.0,
+          "unit_price": 257.77,
+          "amount": 257.77
+        },
+        {
+          "description": "Software licence (annual)",
+          "quantity": 1.0,
+          "unit_price": 262.56,
+          "amount": 262.56
+        },
+        {
+          "description": "Nitrile gloves (100 pcs)",
+          "quantity": 10.0,
+          "unit_price": 45.65,
+          "amount": 456.5
+        },
+        {
+          "description": "Staff training session",
+          "quantity": 1.0,
+          "unit_price": 279.32,
+          "amount": 279.32
+        },
+        {
+          "description": "Disinfectant wipes",
+          "quantity": 12.0,
+          "unit_price": 350.2,
+          "amount": 4202.4
+        },
+        {
+          "description": "Delivery charge",
+          "quantity": 25.0,
+          "unit_price": 163.99,
+          "amount": 4099.75
+        }
+      ]
+    },
+    "confidence": {
+      "invoice_number": 0.9,
+      "invoice_date": 0.9,
+      "supplier_name": 0.85,
+      "customer_name": 0.85,
+      "subtotal": 0.95,
+      "tax": 0.95,
+      "total": 0.95,
+      "currency": 0.9
+    },
+    "issues": [],
+    "error_issues": [],
+    "total_s": 0.002,
+    "field_results": {
+      "invoice_number": true,
+      "invoice_date": true,
+      "supplier_name": true,
+      "customer_name": true,
+      "subtotal": true,
+      "tax": true,
+      "total": true,
+      "currency": true
+    },
+    "items": "6/6 (extracted 6)"
+  },
+  {
+    "file": "digital_l1_1.pdf",
+    "category": "digital_pdf",
+    "expect_failure": false,
+    "status": "ok",
+    "parse_s": 0.002,
+    "pages": 1,
+    "ocr_pages": 0,
+    "ocr_conf": null,
+    "method": "heuristic",
+    "data": {
+      "invoice_number": "001028",
+      "invoice_date": "2026-10-21",
+      "supplier_name": "Contoso Cleaning Services",
+      "customer_name": "Metro Health Partners",
+      "subtotal": 4441.97,
+      "tax": 888.39,
+      "total": 5330.36,
+      "currency": "BDT",
+      "line_items": [
+        {
+          "description": "Nitrile gloves (100 pcs)",
+          "quantity": 25.0,
+          "unit_price": 131.0,
+          "amount": 3275.0
+        },
+        {
+          "description": "Monthly cleaning service",
+          "quantity": 1.0,
+          "unit_price": 231.35,
+          "amount": 231.35
+        },
+        {
+          "description": "Staff training session",
+          "quantity": 10.0,
+          "unit_price": 70.09,
+          "amount": 700.9
+        },
+        {
+          "description": "Nitrile gloves (100 pcs)",
+          "quantity": 12.0,
+          "unit_price": 19.56,
+          "amount": 234.72
+        }
+      ]
+    },
+    "confidence": {
+      "invoice_number": 0.9,
+      "invoice_date": 0.9,
+      "supplier_name": 0.85,
+      "customer_name": 0.85,
+      "subtotal": 0.95,
+      "tax": 0.95,
+      "total": 0.95,
+      "currency": 0.9
+    },
+    "issues": [],
+    "error_issues": [],
+    "total_s": 0.002,
+    "field_results": {
+      "invoice_number": true,
+      "invoice_date": true,
+      "supplier_name": true,
+      "customer_name": true,
+      "subtotal": true,
+      "tax": true,
+      "total": true,
+      "currency": true
+    },
+    "items": "4/4 (extracted 4)"
+  },
+  {
+    "file": "digital_l2_0.pdf",
+    "category": "digital_pdf",
+    "expect_failure": false,
+    "status": "ok",
+    "parse_s": 0.002,
+    "pages": 1,
+    "ocr_pages": 0,
+    "ocr_conf": null,
+    "method": "heuristic",
+    "data": {
+      "invoice_number": "INV-01035",
+      "invoice_date": "2026-03-28",
+      "supplier_name": "BLUE HARBOR FOODS",
+      "customer_name": "Cottage Home Care",
+      "subtotal": 18467.97,
+      "tax": 1846.8,
+      "total": 20314.77,
+      "currency": "GBP",
+      "line_items": [
+        {
+          "description": "Disinfectant wipes",
+          "quantity": 25.0,
+          "unit_price": 261.79,
+          "amount": 6544.75
+        },
+        {
+          "description": "Bandage roll 10cm",
+          "quantity": 1.0,
+          "unit_price": 378.31,
+          "amount": 378.31
+        },
+        {
+          "description": "Nitrile gloves (100 pcs)",
+          "quantity": 25.0,
+          "unit_price": 314.27,
+          "amount": 7856.75
+        },
+        {
+          "description": "Thermometer digital",
+          "quantity": 1.0,
+          "unit_price": 329.56,
+          "amount": 329.56
+        },
+        {
+          "description": "USB-C cable 2m",
+          "quantity": 25.0,
+          "unit_price": 129.5,
+          "amount": 3237.5
+        },
+        {
+          "description": "Disinfectant wipes",
+          "quantity": 10.0,
+          "unit_price": 12.11,
+          "amount": 121.1
+        }
+      ]
+    },
+    "confidence": {
+      "invoice_number": 0.9,
+      "invoice_date": 0.9,
+      "supplier_name": 0.6,
+      "customer_name": 0.85,
+      "subtotal": 0.95,
+      "tax": 0.95,
+      "total": 0.95,
+      "currency": 0.9
+    },
+    "issues": [],
+    "error_issues": [],
+    "total_s": 0.002,
+    "field_results": {
+      "invoice_number": true,
+      "invoice_date": true,
+      "supplier_name": true,
+      "customer_name": true,
+      "subtotal": true,
+      "tax": true,
+      "total": true,
+      "currency": true
+    },
+    "items": "6/6 (extracted 6)"
+  },
+  {
+    "file": "digital_l2_1.pdf",
+    "category": "digital_pdf",
+    "expect_failure": false,
+    "status": "ok",
+    "parse_s": 0.002,
+    "pages": 1,
+    "ocr_pages": 0,
+    "ocr_conf": null,
+    "method": "heuristic",
+    "data": {
+      "invoice_number": "CG-1042-A",
+      "invoice_date": "2026-05-23",
+      "supplier_name": "CONTOSO CLEANING SERVICES",
+      "customer_name": "Metro Health Partners",
+      "subtotal": 7683.67,
+      "tax": 1536.73,
+      "total": 9220.4,
+      "currency": "EUR",
+      "line_items": [
+        {
+          "description": "USB-C cable 2m",
+          "quantity": 2.0,
+          "unit_price": 332.79,
+          "amount": 665.58
+        },
+        {
+          "description": "Staff training session",
+          "quantity": 12.0,
+          "unit_price": 412.73,
+          "amount": 4952.76
+        },
+        {
+          "description": "USB-C cable 2m",
+          "quantity": 1.0,
+          "unit_price": 76.53,
+          "amount": 76.53
+        },
+        {
+          "description": "Wheelchair cushion",
+          "quantity": 5.0,
+          "unit_price": 397.76,
+          "amount": 1988.8
+        }
+      ]
+    },
+    "confidence": {
+      "invoice_number": 0.9,
+      "invoice_date": 0.9,
+      "supplier_name": 0.6,
+      "customer_name": 0.85,
+      "subtotal": 0.95,
+      "tax": 0.95,
+      "total": 0.95,
+      "currency": 0.9
+    },
+    "issues": [],
+    "error_issues": [],
+    "total_s": 0.002,
+    "field_results": {
+      "invoice_number": true,
+      "invoice_date": true,
+      "supplier_name": true,
+      "customer_name": true,
+      "subtotal": true,
+      "tax": true,
+      "total": true,
+      "currency": true
+    },
+    "items": "4/4 (extracted 4)"
+  },
+  {
+    "file": "digital_l3_0.pdf",
+    "category": "digital_pdf",
+    "expect_failure": false,
+    "status": "ok",
+    "parse_s": 0.002,
+    "pages": 1,
+    "ocr_pages": 0,
+    "ocr_conf": null,
+    "method": "heuristic",
+    "data": {
+      "invoice_number": "INV-01049",
+      "invoice_date": "2026-05-25",
+      "supplier_name": "Globex Logistics",
+      "customer_name": "Hillview Elderly Care",
+      "subtotal": 10327.67,
+      "tax": 1032.77,
+      "total": 11360.44,
+      "currency": "BDT",
+      "line_items": [
+        {
+          "description": "Office chair ergonomic",
+          "quantity": 2.0,
+          "unit_price": 39.18,
+          "amount": 78.36
+        },
+        {
+          "description": "Printer paper A4 (box)",
+          "quantity": 3.0,
+          "unit_price": 297.02,
+          "amount": 891.06
+        },
+        {
+          "description": "Monthly cleaning service",
+          "quantity": 25.0,
+          "unit_price": 374.33,
+          "amount": 9358.25
+        }
+      ]
+    },
+    "confidence": {
+      "invoice_number": 0.9,
+      "invoice_date": 0.9,
+      "supplier_name": 0.85,
+      "customer_name": 0.85,
+      "subtotal": 0.95,
+      "tax": 0.95,
+      "total": 0.95,
+      "currency": 0.9
+    },
+    "issues": [],
+    "error_issues": [],
+    "total_s": 0.002,
+    "field_results": {
+      "invoice_number": true,
+      "invoice_date": true,
+      "supplier_name": true,
+      "customer_name": true,
+      "subtotal": true,
+      "tax": true,
+      "total": true,
+      "currency": true
+    },
+    "items": "3/3 (extracted 3)"
+  },
+  {
+    "file": "digital_l3_1.pdf",
+    "category": "digital_pdf",
+    "expect_failure": false,
+    "status": "ok",
+    "parse_s": 0.002,
+    "pages": 1,
+    "ocr_pages": 0,
+    "ocr_conf": null,
+    "method": "heuristic",
+    "data": {
+      "invoice_number": "INV-01056",
+      "invoice_date": "2026-01-27",
+      "supplier_name": "Acme Office Supplies Ltd",
+      "customer_name": "Green Valley School",
+      "subtotal": 25701.79,
+      "tax": 5140.36,
+      "total": 30842.15,
+      "currency": "GBP",
+      "line_items": [
+        {
+          "description": "Toner cartridge HP 26A",
+          "quantity": 10.0,
+          "unit_price": 428.99,
+          "amount": 4289.9
+        },
+        {
+          "description": "USB-C cable 2m",
+          "quantity": 25.0,
+          "unit_price": 404.99,
+          "amount": 10124.75
+        },
+        {
+          "description": "Hand sanitiser 5L",
+          "quantity": 12.0,
+          "unit_price": 180.74,
+          "amount": 2168.88
+        },
+        {
+          "description": "Toner cartridge HP 26A",
+          "quantity": 25.0,
+          "unit_price": 286.16,
+          "amount": 7154.0
+        },
+        {
+          "description": "Software licence (annual)",
+          "quantity": 3.0,
+          "unit_price": 32.17,
+          "amount": 96.51
+        },
+        {
+          "description": "Face masks (50 pcs)",
+          "quantity": 25.0,
+          "unit_price": 74.71,
+          "amount": 1867.75
+        }
+      ]
+    },
+    "confidence": {
+      "invoice_number": 0.9,
+      "invoice_date": 0.9,
+      "supplier_name": 0.85,
+      "customer_name": 0.85,
+      "subtotal": 0.95,
+      "tax": 0.95,
+      "total": 0.95,
+      "currency": 0.9
+    },
+    "issues": [],
+    "error_issues": [],
+    "total_s": 0.002,
+    "field_results": {
+      "invoice_number": true,
+      "invoice_date": true,
+      "supplier_name": true,
+      "customer_name": true,
+      "subtotal": true,
+      "tax": true,
+      "total": true,
+      "currency": true
+    },
+    "items": "6/6 (extracted 6)"
+  },
+  {
+    "file": "digital_multipage.pdf",
+    "category": "digital_pdf",
+    "expect_failure": false,
+    "status": "ok",
+    "parse_s": 0.003,
+    "pages": 2,
+    "ocr_pages": 0,
+    "ocr_conf": null,
+    "method": "heuristic",
+    "data": {
+      "invoice_number": "INV-01063",
+      "invoice_date": "2026-04-04",
+      "supplier_name": "Globex Logistics",
+      "customer_name": "Care Guide Ltd",
+      "subtotal": 88202.34,
+      "tax": 13230.35,
+      "total": 101432.69,
+      "currency": "EUR",
+      "line_items": [
+        {
+          "description": "Printer paper A4 (box)",
+          "quantity": 1.0,
+          "unit_price": 427.13,
+          "amount": 427.13
+        },
+        {
+          "description": "USB-C cable 2m",
+          "quantity": 1.0,
+          "unit_price": 393.7,
+          "amount": 393.7
+        },
+        {
+          "description": "Consulting hours",
+          "quantity": 2.0,
+          "unit_price": 286.22,
+          "amount": 572.44
+        },
+        {
+          "description": "Hand sanitiser 5L",
+          "quantity": 10.0,
+          "unit_price": 214.42,
+          "amount": 2144.2
+        },
+        {
+          "description": "Disinfectant wipes",
+          "quantity": 25.0,
+          "unit_price": 446.91,
+          "amount": 11172.75
+        },
+        {
+          "description": "Nitrile gloves (100 pcs)",
+          "quantity": 25.0,
+          "unit_price": 218.76,
+          "amount": 5469.0
+        },
+        {
+          "description": "Face masks (50 pcs)",
+          "quantity": 2.0,
+          "unit_price": 47.78,
+          "amount": 95.56
+        },
+        {
+          "description": "Monthly cleaning service",
+          "quantity": 5.0,
+          "unit_price": 216.42,
+          "amount": 1082.1
+        },
+        {
+          "description": "Consulting hours",
+          "quantity": 1.0,
+          "unit_price": 93.94,
+          "amount": 93.94
+        },
+        {
+          "description": "Printer paper A4 (box)",
+          "quantity": 2.0,
+          "unit_price": 311.15,
+          "amount": 622.3
+        },
+        {
+          "description": "Nitrile gloves (100 pcs)",
+          "quantity": 5.0,
+          "unit_price": 440.37,
+          "amount": 2201.85
+        },
+        {
+          "description": "Monthly cleaning service",
+          "quantity": 5.0,
+          "unit_price": 234.24,
+          "amount": 1171.2
+        },
+        {
+          "description": "Face masks (50 pcs)",
+          "quantity": 10.0,
+          "unit_price": 347.83,
+          "amount": 3478.3
+        },
+        {
+          "description": "Software licence (annual)",
+          "quantity": 3.0,
+          "unit_price": 276.73,
+          "amount": 830.19
+        },
+        {
+          "description": "Delivery charge",
+          "quantity": 3.0,
+          "unit_price": 368.61,
+          "amount": 1105.83
+        },
+        {
+          "description": "Consulting hours",
+          "quantity": 3.0,
+          "unit_price": 233.9,
+          "amount": 701.7
+        },
+        {
+          "description": "Bandage roll 10cm",
+          "quantity": 1.0,
+          "unit_price": 445.34,
+          "amount": 445.34
+        },
+        {
+          "description": "Consulting hours",
+          "quantity": 25.0,
+          "unit_price": 118.11,
+          "amount": 2952.75
+        },
+        {
+          "description": "Consulting hours",
+          "quantity": 25.0,
+          "unit_price": 364.24,
+          "amount": 9106.0
+        },
+        {
+          "description": "Hand sanitiser 5L",
+          "quantity": 10.0,
+          "unit_price": 38.08,
+          "amount": 380.8
+        },
+        {
+          "description": "Face masks (50 pcs)",
+          "quantity": 3.0,
+          "unit_price": 212.6,
+          "amount": 637.8
+        },
+        {
+          "description": "Printer paper A4 (box)",
+          "quantity": 3.0,
+          "unit_price": 218.23,
+          "amount": 654.69
+        },
+        {
+          "description": "Consulting hours",
+          "quantity": 25.0,
+          "unit_price": 409.32,
+          "amount": 10233.0
+        },
+        {
+          "description": "Hand sanitiser 5L",
+          "quantity": 1.0,
+          "unit_price": 375.92,
+          "amount": 375.92
+        },
+        {
+          "description": "Software licence (annual)",
+          "quantity": 12.0,
+          "unit_price": 352.47,
+          "amount": 4229.64
+        },
+        {
+          "description": "Wheelchair cushion",
+          "quantity": 25.0,
+          "unit_price": 400.28,
+          "amount": 10007.0
+        },
+        {
+          "description": "USB-C cable 2m",
+          "quantity": 10.0,
+          "unit_price": 40.86,
+          "amount": 408.6
+        },
+        {
+          "description": "Nitrile gloves (100 pcs)",
+          "quantity": 25.0,
+          "unit_price": 181.82,
+          "amount": 4545.5
+        },
+        {
+          "description": "Office chair ergonomic",
+          "quantity": 2.0,
+          "unit_price": 78.16,
+          "amount": 156.32
+        },
+        {
+          "description": "Disinfectant wipes",
+          "quantity": 1.0,
+          "unit_price": 69.72,
+          "amount": 69.72
+        },
+        {
+          "description": "Staff training session",
+          "quantity": 2.0,
+          "unit_price": 275.98,
+          "amount": 551.96
+        },
+        {
+          "description": "Office chair ergonomic",
+          "quantity": 10.0,
+          "unit_price": 71.85,
+          "amount": 718.5
+        },
+        {
+          "description": "Hand sanitiser 5L",
+          "quantity": 1.0,
+          "unit_price": 8.38,
+          "amount": 8.38
+        },
+        {
+          "description": "Software licence (annual)",
+          "quantity": 2.0,
+          "unit_price": 196.35,
+          "amount": 392.7
+        },
+        {
+          "description": "Software licence (annual)",
+          "quantity": 3.0,
+          "unit_price": 14.54,
+          "amount": 43.62
+        },
+        {
+          "description": "Face masks (50 pcs)",
+          "quantity": 5.0,
+          "unit_price": 226.52,
+          "amount": 1132.6
+        },
+        {
+          "description": "Office chair ergonomic",
+          "quantity": 5.0,
+          "unit_price": 245.87,
+          "amount": 1229.35
+        },
+        {
+          "description": "Consulting hours",
+          "quantity": 1.0,
+          "unit_price": 409.69,
+          "amount": 409.69
+        },
+        {
+          "description": "Wheelchair cushion",
+          "quantity": 25.0,
+          "unit_price": 298.79,
+          "amount": 7469.75
+        },
+        {
+          "description": "Printer paper A4 (box)",
+          "quantity": 2.0,
+          "unit_price": 240.26,
+          "amount": 480.52
+        }
+      ]
+    },
+    "confidence": {
+      "invoice_number": 0.9,
+      "invoice_date": 0.8,
+      "supplier_name": 0.6,
+      "customer_name": 0.85,
+      "subtotal": 0.95,
+      "tax": 0.95,
+      "total": 0.95,
+      "currency": 0.9
+    },
+    "issues": [],
+    "error_issues": [],
+    "total_s": 0.004,
+    "field_results": {
+      "invoice_number": true,
+      "invoice_date": true,
+      "supplier_name": true,
+      "customer_name": true,
+      "subtotal": true,
+      "tax": true,
+      "total": true,
+      "currency": true
+    },
+    "items": "40/40 (extracted 40)"
+  },
+  {
+    "file": "error_duplicate.pdf",
+    "category": "planted_error",
+    "expect_failure": false,
+    "status": "ok",
+    "parse_s": 0.002,
+    "pages": 1,
+    "ocr_pages": 0,
+    "ocr_conf": null,
+    "method": "heuristic",
+    "data": {
+      "invoice_number": "INV/2026/1007",
+      "invoice_date": "2026-02-05",
+      "supplier_name": "Northwind Traders",
+      "customer_name": "Green Valley School",
+      "subtotal": 3745.67,
+      "tax": 561.85,
+      "total": 4307.52,
+      "currency": "GBP",
+      "line_items": [
+        {
+          "description": "Nitrile gloves (100 pcs)",
+          "quantity": 12.0,
+          "unit_price": 293.62,
+          "amount": 3523.44
+        },
+        {
+          "description": "Toner cartridge HP 26A",
+          "quantity": 1.0,
+          "unit_price": 165.83,
+          "amount": 165.83
+        },
+        {
+          "description": "Wheelchair cushion",
+          "quantity": 3.0,
+          "unit_price": 18.8,
+          "amount": 56.4
+        }
+      ]
+    },
+    "confidence": {
+      "invoice_number": 0.9,
+      "invoice_date": 0.9,
+      "supplier_name": 0.85,
+      "customer_name": 0.85,
+      "subtotal": 0.95,
+      "tax": 0.95,
+      "total": 0.95,
+      "currency": 0.9
+    },
+    "issues": [
+      "duplicate_invoice"
+    ],
+    "error_issues": [
+      "duplicate_invoice"
+    ],
+    "total_s": 0.002,
+    "field_results": {
+      "invoice_number": true,
+      "invoice_date": true,
+      "supplier_name": true,
+      "customer_name": true,
+      "subtotal": true,
+      "tax": true,
+      "total": true,
+      "currency": true
+    },
+    "items": "3/3 (extracted 3)"
+  },
+  {
+    "file": "error_items_mismatch.pdf",
+    "category": "planted_error",
+    "expect_failure": false,
+    "status": "ok",
+    "parse_s": 0.002,
+    "pages": 1,
+    "ocr_pages": 0,
+    "ocr_conf": null,
+    "method": "heuristic",
+    "data": {
+      "invoice_number": "INV-01175",
+      "invoice_date": "2026-08-08",
+      "supplier_name": "Dhaka Print House",
+      "customer_name": "Green Valley School",
+      "subtotal": 5100.59,
+      "tax": 511.06,
+      "total": 5611.65,
+      "currency": "BDT",
+      "line_items": [
+        {
+          "description": "Wheelchair cushion",
+          "quantity": 1.0,
+          "unit_price": 163.6,
+          "amount": 163.6
+        },
+        {
+          "description": "Bandage roll 10cm",
+          "quantity": 5.0,
+          "unit_price": 384.71,
+          "amount": 1923.55
+        },
+        {
+          "description": "Thermometer digital",
+          "quantity": 1.0,
+          "unit_price": 25.12,
+          "amount": 25.12
+        },
+        {
+          "description": "Bandage roll 10cm",
+          "quantity": 2.0,
+          "unit_price": 113.7,
+          "amount": 227.4
+        },
+        {
+          "description": "Software licence (annual)",
+          "quantity": 12.0,
+          "unit_price": 230.91,
+          "amount": 2770.92
+        }
+      ]
+    },
+    "confidence": {
+      "invoice_number": 0.9,
+      "invoice_date": 0.9,
+      "supplier_name": 0.85,
+      "customer_name": 0.85,
+      "subtotal": 0.95,
+      "tax": 0.95,
+      "total": 0.95,
+      "currency": 0.9
+    },
+    "issues": [
+      "line_items_sum_mismatch"
+    ],
+    "error_issues": [
+      "line_items_sum_mismatch"
+    ],
+    "total_s": 0.002,
+    "field_results": {
+      "invoice_number": true,
+      "invoice_date": true,
+      "supplier_name": true,
+      "customer_name": true,
+      "subtotal": true,
+      "tax": true,
+      "total": true,
+      "currency": true
+    },
+    "items": "5/5 (extracted 5)"
+  },
+  {
+    "file": "error_missing_number.pdf",
+    "category": "planted_error",
+    "expect_failure": false,
+    "status": "ok",
+    "parse_s": 0.002,
+    "pages": 1,
+    "ocr_pages": 0,
+    "ocr_conf": null,
+    "method": "heuristic",
+    "data": {
+      "invoice_number": null,
+      "invoice_date": "2026-05-29",
+      "supplier_name": "Contoso Cleaning Services",
+      "customer_name": "Cottage Home Care",
+      "subtotal": 697.16,
+      "tax": 34.86,
+      "total": 732.02,
+      "currency": "GBP",
+      "line_items": [
+        {
+          "description": "Face masks (50 pcs)",
+          "quantity": 10.0,
+          "unit_price": 2.78,
+          "amount": 27.8
+        },
+        {
+          "description": "Software licence (annual)",
+          "quantity": 12.0,
+          "unit_price": 55.78,
+          "amount": 669.36
+        }
+      ]
+    },
+    "confidence": {
+      "invoice_number": 0.0,
+      "invoice_date": 0.9,
+      "supplier_name": 0.85,
+      "customer_name": 0.85,
+      "subtotal": 0.95,
+      "tax": 0.95,
+      "total": 0.95,
+      "currency": 0.9
+    },
+    "issues": [
+      "missing_field"
+    ],
+    "error_issues": [
+      "missing_field"
+    ],
+    "total_s": 0.002,
+    "field_results": {
+      "invoice_number": true,
+      "invoice_date": true,
+      "supplier_name": true,
+      "customer_name": true,
+      "subtotal": true,
+      "tax": true,
+      "total": true,
+      "currency": true
+    },
+    "items": "2/2 (extracted 2)"
+  },
+  {
+    "file": "error_wrong_total.pdf",
+    "category": "planted_error",
+    "expect_failure": false,
+    "status": "ok",
+    "parse_s": 0.002,
+    "pages": 1,
+    "ocr_pages": 0,
+    "ocr_conf": null,
+    "method": "heuristic",
+    "data": {
+      "invoice_number": "CG-1161-A",
+      "invoice_date": "2026-03-14",
+      "supplier_name": "Contoso Cleaning Services",
+      "customer_name": "Hillview Elderly Care",
+      "subtotal": 17945.56,
+      "tax": 1794.56,
+      "total": 19790.12,
+      "currency": "GBP",
+      "line_items": [
+        {
+          "description": "Staff training session",
+          "quantity": 25.0,
+          "unit_price": 404.17,
+          "amount": 10104.25
+        },
+        {
+          "description": "Printer paper A4 (box)",
+          "quantity": 12.0,
+          "unit_price": 13.13,
+          "amount": 157.56
+        },
+        {
+          "description": "USB-C cable 2m",
+          "quantity": 25.0,
+          "unit_price": 307.35,
+          "amount": 7683.75
+        }
+      ]
+    },
+    "confidence": {
+      "invoice_number": 0.9,
+      "invoice_date": 0.8,
+      "supplier_name": 0.6,
+      "customer_name": 0.85,
+      "subtotal": 0.9,
+      "tax": 0.9,
+      "total": 0.9,
+      "currency": 0.9
+    },
+    "issues": [
+      "total_mismatch"
+    ],
+    "error_issues": [
+      "total_mismatch"
+    ],
+    "total_s": 0.002,
+    "field_results": {
+      "invoice_number": true,
+      "invoice_date": true,
+      "supplier_name": true,
+      "customer_name": true,
+      "subtotal": true,
+      "tax": true,
+      "total": true,
+      "currency": true
+    },
+    "items": "3/3 (extracted 3)"
+  },
+  {
+    "file": "export_0.csv",
+    "category": "csv",
+    "expect_failure": false,
+    "status": "ok",
+    "parse_s": 0.002,
+    "pages": 1,
+    "ocr_pages": 0,
+    "ocr_conf": null,
+    "method": "spreadsheet",
+    "data": {
+      "invoice_number": "CG-1147-A",
+      "invoice_date": "2026-05-27",
+      "supplier_name": "Blue Harbor Foods",
+      "customer_name": "Hillview Elderly Care",
+      "subtotal": 5459.04,
+      "tax": 1091.81,
+      "total": 6550.85,
+      "currency": "EUR",
+      "line_items": [
+        {
+          "description": "Thermometer digital",
+          "quantity": 5.0,
+          "unit_price": 293.89,
+          "amount": 1469.45
+        },
+        {
+          "description": "Toner cartridge HP 26A",
+          "quantity": 2.0,
+          "unit_price": 7.59,
+          "amount": 15.18
+        },
+        {
+          "description": "Hand sanitiser 5L",
+          "quantity": 25.0,
+          "unit_price": 122.41,
+          "amount": 3060.25
+        },
+        {
+          "description": "Thermometer digital",
+          "quantity": 3.0,
+          "unit_price": 304.72,
+          "amount": 914.16
+        }
+      ]
+    },
+    "confidence": {
+      "invoice_number": 0.95,
+      "invoice_date": 0.95,
+      "supplier_name": 0.95,
+      "customer_name": 0.95,
+      "subtotal": 0.95,
+      "tax": 0.95,
+      "total": 0.95,
+      "currency": 0.95
+    },
+    "issues": [],
+    "error_issues": [],
+    "total_s": 0.004,
+    "field_results": {
+      "invoice_number": true,
+      "invoice_date": true,
+      "supplier_name": true,
+      "customer_name": true,
+      "subtotal": true,
+      "tax": true,
+      "total": true,
+      "currency": true
+    },
+    "items": "4/4 (extracted 4)"
+  },
+  {
+    "file": "export_1.csv",
+    "category": "csv",
+    "expect_failure": false,
+    "status": "ok",
+    "parse_s": 0.001,
+    "pages": 1,
+    "ocr_pages": 0,
+    "ocr_conf": null,
+    "method": "spreadsheet",
+    "data": {
+      "invoice_number": "001154",
+      "invoice_date": "2026-11-20",
+      "supplier_name": "Northwind Traders",
+      "customer_name": "Metro Health Partners",
+      "subtotal": 4323.4,
+      "tax": 864.68,
+      "total": 5188.08,
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Nitrile gloves (100 pcs)",
+          "quantity": 3.0,
+          "unit_price": 141.63,
+          "amount": 424.89
+        },
+        {
+          "description": "Disinfectant wipes",
+          "quantity": 25.0,
+          "unit_price": 9.84,
+          "amount": 246.0
+        },
+        {
+          "description": "Disinfectant wipes",
+          "quantity": 1.0,
+          "unit_price": 369.31,
+          "amount": 369.31
+        },
+        {
+          "description": "Software licence (annual)",
+          "quantity": 5.0,
+          "unit_price": 175.31,
+          "amount": 876.55
+        },
+        {
+          "description": "Office chair ergonomic",
+          "quantity": 1.0,
+          "unit_price": 262.5,
+          "amount": 262.5
+        },
+        {
+          "description": "Office chair ergonomic",
+          "quantity": 5.0,
+          "unit_price": 428.83,
+          "amount": 2144.15
+        }
+      ]
+    },
+    "confidence": {
+      "invoice_number": 0.95,
+      "invoice_date": 0.95,
+      "supplier_name": 0.95,
+      "customer_name": 0.95,
+      "subtotal": 0.95,
+      "tax": 0.95,
+      "total": 0.95,
+      "currency": 0.95
+    },
+    "issues": [],
+    "error_issues": [],
+    "total_s": 0.002,
+    "field_results": {
+      "invoice_number": true,
+      "invoice_date": true,
+      "supplier_name": true,
+      "customer_name": true,
+      "subtotal": true,
+      "tax": true,
+      "total": true,
+      "currency": true
+    },
+    "items": "6/6 (extracted 6)"
+  },
+  {
+    "file": "image_q0_0.png",
+    "category": "image",
+    "expect_failure": false,
+    "status": "ok",
+    "parse_s": 0.334,
+    "pages": 1,
+    "ocr_pages": 1,
+    "ocr_conf": 93.8,
+    "method": "heuristic",
+    "data": {
+      "invoice_number": "INV-01091",
+      "invoice_date": "2026-08-06",
+      "supplier_name": "Riverside Medical Supply",
+      "customer_name": "Cottage Home Care",
+      "subtotal": 3043.05,
+      "tax": 228.23,
+      "total": 3271.28,
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Wheelchair cushion",
+          "quantity": 5.0,
+          "unit_price": 340.59,
+          "amount": 1702.95
+        },
+        {
+          "description": "Staff training session",
+          "quantity": 5.0,
+          "unit_price": 183.86,
+          "amount": 919.3
+        },
+        {
+          "description": "Toner cartridge HP 26A",
+          "quantity": 10.0,
+          "unit_price": 42.08,
+          "amount": 420.8
+        }
+      ]
+    },
+    "confidence": {
+      "invoice_number": 0.9,
+      "invoice_date": 0.9,
+      "supplier_name": 0.85,
+      "customer_name": 0.85,
+      "subtotal": 0.95,
+      "tax": 0.95,
+      "total": 0.95,
+      "currency": 0.9
+    },
+    "issues": [],
+    "error_issues": [],
+    "total_s": 0.335,
+    "field_results": {
+      "invoice_number": true,
+      "invoice_date": true,
+      "supplier_name": true,
+      "customer_name": true,
+      "subtotal": true,
+      "tax": true,
+      "total": true,
+      "currency": true
+    },
+    "items": "3/3 (extracted 3)"
+  },
+  {
+    "file": "image_q1_1.jpg",
+    "category": "image",
+    "expect_failure": false,
+    "status": "ok",
+    "parse_s": 0.33,
+    "pages": 1,
+    "ocr_pages": 1,
+    "ocr_conf": 94.1,
+    "method": "heuristic",
+    "data": {
+      "invoice_number": "INV-01098",
+      "invoice_date": "2026-05-03",
+      "supplier_name": "GLOBEX LOGISTICS",
+      "customer_name": "Sunrise Clinic",
+      "subtotal": 1976.78,
+      "tax": 395.36,
+      "total": 2372.14,
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Delivery charge",
+          "quantity": 1.0,
+          "unit_price": 274.46,
+          "amount": 274.46
+        },
+        {
+          "description": "Hand sanitiser 5L",
+          "quantity": 1.0,
+          "unit_price": 120.47,
+          "amount": 120.47
+        },
+        {
+          "description": "Wheelchair cushion",
+          "quantity": 25.0,
+          "unit_price": 7.17,
+          "amount": 179.25
+        },
+        {
+          "description": "Toner cartridge HP 26A",
+          "quantity": 5.0,
+          "unit_price": 280.52,
+          "amount": 1402.6
+        }
+      ]
+    },
+    "confidence": {
+      "invoice_number": 0.9,
+      "invoice_date": 0.9,
+      "supplier_name": 0.6,
+      "customer_name": 0.85,
+      "subtotal": 0.95,
+      "tax": 0.95,
+      "total": 0.95,
+      "currency": 0.9
+    },
+    "issues": [],
+    "error_issues": [],
+    "total_s": 0.331,
+    "field_results": {
+      "invoice_number": true,
+      "invoice_date": true,
+      "supplier_name": true,
+      "customer_name": true,
+      "subtotal": true,
+      "tax": true,
+      "total": true,
+      "currency": true
+    },
+    "items": "4/4 (extracted 4)"
+  },
+  {
+    "file": "image_q1_3.png",
+    "category": "image",
+    "expect_failure": false,
+    "status": "ok",
+    "parse_s": 0.361,
+    "pages": 1,
+    "ocr_pages": 1,
+    "ocr_conf": 93.9,
+    "method": "heuristic",
+    "data": {
+      "invoice_number": "INV-01112",
+      "invoice_date": "2026-03-25",
+      "supplier_name": "Northwind Traders",
+      "customer_name": "Metro Health Partners",
+      "subtotal": 5826.61,
+      "tax": 873.99,
+      "total": 6700.6,
+      "currency": "GBP",
+      "line_items": [
+        {
+          "description": "Office chair ergonomic",
+          "quantity": 3.0,
+          "unit_price": 155.53,
+          "amount": 466.59
+        },
+        {
+          "description": "Toner cariridge HP 26A",
+          "quantity": 12.0,
+          "unit_price": 445.27,
+          "amount": 5343.24
+        },
+        {
+          "description": "Bandage roll 10em",
+          "quantity": 2.0,
+          "unit_price": 8.39,
+          "amount": 16.78
+        }
+      ]
+    },
+    "confidence": {
+      "invoice_number": 0.9,
+      "invoice_date": 0.8,
+      "supplier_name": 0.6,
+      "customer_name": 0.85,
+      "subtotal": 0.95,
+      "tax": 0.95,
+      "total": 0.95,
+      "currency": 0.9
+    },
+    "issues": [],
+    "error_issues": [],
+    "total_s": 0.361,
+    "field_results": {
+      "invoice_number": true,
+      "invoice_date": true,
+      "supplier_name": true,
+      "customer_name": true,
+      "subtotal": true,
+      "tax": true,
+      "total": true,
+      "currency": true
+    },
+    "items": "3/3 (extracted 3)"
+  },
+  {
+    "file": "image_q1_4.tiff",
+    "category": "image",
+    "expect_failure": false,
+    "status": "ok",
+    "parse_s": 0.335,
+    "pages": 1,
+    "ocr_pages": 1,
+    "ocr_conf": 93.0,
+    "method": "heuristic",
+    "data": {
+      "invoice_number": "INV-01119",
+      "invoice_date": "2026-07-15",
+      "supplier_name": "Blue Harbor Foods",
+      "customer_name": "Sunrise Clinic",
+      "subtotal": 8068.4,
+      "tax": 806.84,
+      "total": 8875.24,
+      "currency": "GBP",
+      "line_items": [
+        {
+          "description": "Toner cartridge HP 26A",
+          "quantity": 3.0,
+          "unit_price": 312.32,
+          "amount": 936.96
+        },
+        {
+          "description": "Bandage roll 10\u00a2m",
+          "quantity": 25.0,
+          "unit_price": 85.04,
+          "amount": 2126.0
+        },
+        {
+          "description": "Consulting hours",
+          "quantity": 25.0,
+          "unit_price": 3.62,
+          "amount": 90.5
+        },
+        {
+          "description": "Face masks (50 pcs)",
+          "quantity": 10.0,
+          "unit_price": 437.74,
+          "amount": 4377.4
+        },
+        {
+          "description": "Thermometer digital",
+          "quantity": 3.0,
+          "unit_price": 17.43,
+          "amount": 52.29
+        },
+        {
+          "description": "Printer paper A4 (box)",
+          "quantity": 3.0,
+          "unit_price": 161.75,
+          "amount": 485.25
+        }
+      ]
+    },
+    "confidence": {
+      "invoice_number": 0.9,
+      "invoice_date": 0.9,
+      "supplier_name": 0.85,
+      "customer_name": 0.85,
+      "subtotal": 0.95,
+      "tax": 0.95,
+      "total": 0.95,
+      "currency": 0.9
+    },
+    "issues": [],
+    "error_issues": [],
+    "total_s": 0.336,
+    "field_results": {
+      "invoice_number": true,
+      "invoice_date": true,
+      "supplier_name": true,
+      "customer_name": true,
+      "subtotal": true,
+      "tax": true,
+      "total": true,
+      "currency": true
+    },
+    "items": "6/6 (extracted 6)"
+  },
+  {
+    "file": "image_q2_2.jpg",
+    "category": "image",
+    "expect_failure": false,
+    "status": "ok",
+    "parse_s": 0.563,
+    "pages": 1,
+    "ocr_pages": 1,
+    "ocr_conf": 81.6,
+    "method": "heuristic",
+    "data": {
+      "invoice_number": "CG-1105-A",
+      "invoice_date": "2026-02-24",
+      "supplier_name": "Description",
+      "customer_name": "Green Vatley Schoo!",
+      "subtotal": 1972.89,
+      "tax": null,
+      "total": 2268.82,
+      "currency": "GBP",
+      "line_items": [
+        {
+          "description": "Monthly cleaning service",
+          "quantity": 3.0,
+          "unit_price": 131.0,
+          "amount": 395.7
+        },
+        {
+          "description": "Panter paper A\u00e9 (box)",
+          "quantity": 5.0,
+          "unit_price": 157.46,
+          "amount": 787.0
+        },
+        {
+          "description": "Printer paper AA (box)",
+          "quantity": 5.0,
+          "unit_price": 18.55,
+          "amount": 92.75
+        },
+        {
+          "description": "Detvery charge",
+          "quantity": 3.0,
+          "unit_price": 232.38,
+          "amount": 697.14
+        }
+      ]
+    },
+    "confidence": {
+      "invoice_number": 0.9,
+      "invoice_date": 0.4,
+      "supplier_name": 0.6,
+      "customer_name": 0.85,
+      "subtotal": 0.9,
+      "tax": 0.0,
+      "total": 0.9,
+      "currency": 0.9
+    },
+    "issues": [
+      "missing_field",
+      "line_item_math",
+      "total_mismatch",
+      "low_confidence"
+    ],
+    "error_issues": [
+      "total_mismatch"
+    ],
+    "total_s": 0.564,
+    "field_results": {
+      "invoice_number": true,
+      "invoice_date": true,
+      "supplier_name": false,
+      "customer_name": false,
+      "subtotal": true,
+      "tax": false,
+      "total": true,
+      "currency": true
+    },
+    "items": "3/4 (extracted 4)"
+  },
+  {
+    "file": "scanned_q1_0.pdf",
+    "category": "scanned_pdf",
+    "expect_failure": false,
+    "status": "ok",
+    "parse_s": 1.01,
+    "pages": 1,
+    "ocr_pages": 1,
+    "ocr_conf": 92.6,
+    "method": "heuristic",
+    "data": {
+      "invoice_number": "INV/2026/1070",
+      "invoice_date": "2026-06-16",
+      "supplier_name": "Riverside Medical Supply",
+      "customer_name": "Hillview Elderly Care",
+      "subtotal": 9888.83,
+      "tax": 1483.32,
+      "total": 11372.15,
+      "currency": "EUR",
+      "line_items": [
+        {
+          "description": "Face masks (50 pcs)",
+          "quantity": 1.0,
+          "unit_price": 251.3,
+          "amount": 251.3
+        },
+        {
+          "description": "Hand sanitiser 5L",
+          "quantity": 25.0,
+          "unit_price": 353.35,
+          "amount": 8833.75
+        },
+        {
+          "description": "Bandage roll 10cm",
+          "quantity": 1.0,
+          "unit_price": 113.33,
+          "amount": 113.33
+        },
+        {
+          "description": "Disinfectant wipes",
+          "quantity": 1.0,
+          "unit_price": 347.97,
+          "amount": 347.97
+        },
+        {
+          "description": "Nitrile gloves (100 pcs)",
+          "quantity": 1.0,
+          "unit_price": 342.48,
+          "amount": 342.48
+        }
+      ]
+    },
+    "confidence": {
+      "invoice_number": 0.9,
+      "invoice_date": 0.8,
+      "supplier_name": 0.6,
+      "customer_name": 0.85,
+      "subtotal": 0.95,
+      "tax": 0.95,
+      "total": 0.95,
+      "currency": 0.9
+    },
+    "issues": [],
+    "error_issues": [],
+    "total_s": 1.011,
+    "field_results": {
+      "invoice_number": true,
+      "invoice_date": true,
+      "supplier_name": true,
+      "customer_name": true,
+      "subtotal": true,
+      "tax": true,
+      "total": true,
+      "currency": true
+    },
+    "items": "5/5 (extracted 5)"
+  },
+  {
+    "file": "scanned_q1_1.pdf",
+    "category": "scanned_pdf",
+    "expect_failure": false,
+    "status": "ok",
+    "parse_s": 1.018,
+    "pages": 1,
+    "ocr_pages": 1,
+    "ocr_conf": 94.3,
+    "method": "heuristic",
+    "data": {
+      "invoice_number": "INV-01077",
+      "invoice_date": "2026-04-23",
+      "supplier_name": "Dhaka Print House",
+      "customer_name": "Hillview Elderly Care",
+      "subtotal": 9072.09,
+      "tax": 1360.81,
+      "total": 10432.9,
+      "currency": "EUR",
+      "line_items": [
+        {
+          "description": "Software licence (annual)",
+          "quantity": 5.0,
+          "unit_price": 415.41,
+          "amount": 2077.05
+        },
+        {
+          "description": "Hand sanitiser 5L",
+          "quantity": 25.0,
+          "unit_price": 63.44,
+          "amount": 1586.0
+        },
+        {
+          "description": "Nitrite gloves (100 pcs)",
+          "quantity": 12.0,
+          "unit_price": 200.07,
+          "amount": 2400.84
+        },
+        {
+          "description": "Software licence (annual)",
+          "quantity": 3.0,
+          "unit_price": 193.9,
+          "amount": 581.7
+        },
+        {
+          "description": "Office chair ergonomic",
+          "quantity": 5.0,
+          "unit_price": 353.2,
+          "amount": 1766.0
+        },
+        {
+          "description": "Office chair ergonomic",
+          "quantity": 10.0,
+          "unit_price": 66.05,
+          "amount": 660.5
+        }
+      ]
+    },
+    "confidence": {
+      "invoice_number": 0.9,
+      "invoice_date": 0.9,
+      "supplier_name": 0.85,
+      "customer_name": 0.85,
+      "subtotal": 0.95,
+      "tax": 0.95,
+      "total": 0.95,
+      "currency": 0.9
+    },
+    "issues": [],
+    "error_issues": [],
+    "total_s": 1.018,
+    "field_results": {
+      "invoice_number": true,
+      "invoice_date": true,
+      "supplier_name": true,
+      "customer_name": true,
+      "subtotal": true,
+      "tax": true,
+      "total": true,
+      "currency": true
+    },
+    "items": "6/6 (extracted 6)"
+  },
+  {
+    "file": "scanned_q2_2.pdf",
+    "category": "scanned_pdf",
+    "expect_failure": false,
+    "status": "ok",
+    "parse_s": 1.998,
+    "pages": 1,
+    "ocr_pages": 1,
+    "ocr_conf": 85.8,
+    "method": "heuristic",
+    "data": {
+      "invoice_number": null,
+      "invoice_date": "2026-02-02",
+      "supplier_name": "BENGAL TECH SOLUTIONS",
+      "customer_name": "Cottage Home Care",
+      "subtotal": 13710.6,
+      "tax": 2742.16,
+      "total": 16452.96,
+      "currency": "EUR",
+      "line_items": [
+        {
+          "description": "Software licence (annual)",
+          "quantity": 12.0,
+          "unit_price": 153.92,
+          "amount": 1847.04
+        },
+        {
+          "description": "Consulting hours",
+          "quantity": 10.0,
+          "unit_price": 144.7,
+          "amount": 1447.0
+        },
+        {
+          "description": "Disinfectant wipes",
+          "quantity": 1.0,
+          "unit_price": 153.41,
+          "amount": 153.41
+        },
+        {
+          "description": "USB-C cable 2m",
+          "quantity": 25.0,
+          "unit_price": 317.01,
+          "amount": 7925.25
+        },
+        {
+          "description": "Thermomeler digital",
+          "quantity": 10.0,
+          "unit_price": 233.81,
+          "amount": 2338.1
+        }
+      ]
+    },
+    "confidence": {
+      "invoice_number": 0.0,
+      "invoice_date": 0.9,
+      "supplier_name": 0.6,
+      "customer_name": 0.85,
+      "subtotal": 0.9,
+      "tax": 0.9,
+      "total": 0.9,
+      "currency": 0.9
+    },
+    "issues": [
+      "missing_field"
+    ],
+    "error_issues": [
+      "missing_field"
+    ],
+    "total_s": 1.998,
+    "field_results": {
+      "invoice_number": false,
+      "invoice_date": true,
+      "supplier_name": true,
+      "customer_name": true,
+      "subtotal": false,
+      "tax": true,
+      "total": true,
+      "currency": true
+    },
+    "items": "5/5 (extracted 5)"
+  },
+  {
+    "file": "sheet_form_0.xlsx",
+    "category": "xlsx",
+    "expect_failure": false,
+    "status": "ok",
+    "parse_s": 0.049,
+    "pages": 1,
+    "ocr_pages": 0,
+    "ocr_conf": null,
+    "method": "spreadsheet",
+    "data": {
+      "invoice_number": "CG-1126-A",
+      "invoice_date": "2026-09-20",
+      "supplier_name": "Initech Software",
+      "customer_name": "Care Guide Ltd",
+      "subtotal": 5060.71,
+      "tax": 253.04,
+      "total": 5313.75,
+      "currency": "EUR",
+      "line_items": [
+        {
+          "description": "Nitrile gloves (100 pcs)",
+          "quantity": 1.0,
+          "unit_price": 42.7,
+          "amount": 42.7
+        },
+        {
+          "description": "Toner cartridge HP 26A",
+          "quantity": 2.0,
+          "unit_price": 180.98,
+          "amount": 361.96
+        },
+        {
+          "description": "Thermometer digital",
+          "quantity": 12.0,
+          "unit_price": 12.08,
+          "amount": 144.96
+        },
+        {
+          "description": "Office chair ergonomic",
+          "quantity": 3.0,
+          "unit_price": 39.85,
+          "amount": 119.55
+        },
+        {
+          "description": "Staff training session",
+          "quantity": 12.0,
+          "unit_price": 344.41,
+          "amount": 4132.92
+        },
+        {
+          "description": "Office chair ergonomic",
+          "quantity": 2.0,
+          "unit_price": 129.31,
+          "amount": 258.62
+        }
+      ]
+    },
+    "confidence": {
+      "invoice_number": 0.95,
+      "invoice_date": 0.95,
+      "supplier_name": 0.95,
+      "customer_name": 0.95,
+      "subtotal": 0.95,
+      "tax": 0.95,
+      "total": 0.95,
+      "currency": 0.95
+    },
+    "issues": [],
+    "error_issues": [],
+    "total_s": 0.05,
+    "field_results": {
+      "invoice_number": true,
+      "invoice_date": true,
+      "supplier_name": true,
+      "customer_name": true,
+      "subtotal": true,
+      "tax": true,
+      "total": true,
+      "currency": true
+    },
+    "items": "6/6 (extracted 6)"
+  },
+  {
+    "file": "sheet_form_1.xlsx",
+    "category": "xlsx",
+    "expect_failure": false,
+    "status": "ok",
+    "parse_s": 0.004,
+    "pages": 2,
+    "ocr_pages": 0,
+    "ocr_conf": null,
+    "method": "spreadsheet",
+    "data": {
+      "invoice_number": "CG-1133-A",
+      "invoice_date": "2026-02-03",
+      "supplier_name": "Riverside Medical Supply",
+      "customer_name": "Lakeside Pharmacy",
+      "subtotal": 8836.89,
+      "tax": 1767.38,
+      "total": 10604.27,
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Toner cartridge HP 26A",
+          "quantity": 3.0,
+          "unit_price": 40.12,
+          "amount": 120.36
+        },
+        {
+          "description": "Hand sanitiser 5L",
+          "quantity": 2.0,
+          "unit_price": 287.43,
+          "amount": 574.86
+        },
+        {
+          "description": "Toner cartridge HP 26A",
+          "quantity": 12.0,
+          "unit_price": 376.45,
+          "amount": 4517.4
+        },
+        {
+          "description": "Delivery charge",
+          "quantity": 1.0,
+          "unit_price": 282.55,
+          "amount": 282.55
+        },
+        {
+          "description": "Disinfectant wipes",
+          "quantity": 25.0,
+          "unit_price": 120.18,
+          "amount": 3004.5
+        },
+        {
+          "description": "Nitrile gloves (100 pcs)",
+          "quantity": 1.0,
+          "unit_price": 337.22,
+          "amount": 337.22
+        }
+      ]
+    },
+    "confidence": {
+      "invoice_number": 0.95,
+      "invoice_date": 0.95,
+      "supplier_name": 0.95,
+      "customer_name": 0.95,
+      "subtotal": 0.95,
+      "tax": 0.95,
+      "total": 0.95,
+      "currency": 0.95
+    },
+    "issues": [],
+    "error_issues": [],
+    "total_s": 0.005,
+    "field_results": {
+      "invoice_number": true,
+      "invoice_date": true,
+      "supplier_name": true,
+      "customer_name": true,
+      "subtotal": true,
+      "tax": true,
+      "total": true,
+      "currency": true
+    },
+    "items": "6/6 (extracted 6)"
+  },
+  {
+    "file": "sheet_legacy.xls",
+    "category": "xls",
+    "expect_failure": false,
+    "status": "ok",
+    "parse_s": 0.005,
+    "pages": 1,
+    "ocr_pages": 0,
+    "ocr_conf": null,
+    "method": "spreadsheet",
+    "data": {
+      "invoice_number": "INV/2026/1140",
+      "invoice_date": "2026-11-12",
+      "supplier_name": "Northwind Traders",
+      "customer_name": "Green Valley School",
+      "subtotal": 21753.79,
+      "tax": 1087.69,
+      "total": 22841.48,
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Software licence (annual)",
+          "quantity": 3.0,
+          "unit_price": 328.74,
+          "amount": 986.22
+        },
+        {
+          "description": "Disinfectant wipes",
+          "quantity": 3.0,
+          "unit_price": 333.44,
+          "amount": 1000.32
+        },
+        {
+          "description": "Nitrile gloves (100 pcs)",
+          "quantity": 25.0,
+          "unit_price": 380.8,
+          "amount": 9520.0
+        },
+        {
+          "description": "Thermometer digital",
+          "quantity": 25.0,
+          "unit_price": 409.89,
+          "amount": 10247.25
+        }
+      ]
+    },
+    "confidence": {
+      "invoice_number": 0.95,
+      "invoice_date": 0.95,
+      "supplier_name": 0.95,
+      "customer_name": 0.95,
+      "subtotal": 0.95,
+      "tax": 0.95,
+      "total": 0.95,
+      "currency": 0.95
+    },
+    "issues": [],
+    "error_issues": [],
+    "total_s": 0.006,
+    "field_results": {
+      "invoice_number": true,
+      "invoice_date": true,
+      "supplier_name": true,
+      "customer_name": true,
+      "subtotal": true,
+      "tax": true,
+      "total": true,
+      "currency": true
+    },
+    "items": "4/4 (extracted 4)"
+  }
+]

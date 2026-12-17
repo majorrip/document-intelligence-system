@@ -1,0 +1,51 @@
+{
+  "run_at": "2026-12-16T23:18:39+00:00",
+  "extractor": "heuristic",
+  "machine": "Linux x86_64, 4 CPUs, Python 3.12.3",
+  "documents": 30,
+  "valid_documents": 26,
+  "corrupted_documents": 4,
+  "document_success_rate": 1.0,
+  "failure_rate": 0.0,
+  "corrupted_handled_gracefully": "4/4",
+  "crashes": 0,
+  "field_accuracy_overall": 0.976,
+  "field_accuracy": {
+    "invoice_number": 0.9615,
+    "invoice_date": 1.0,
+    "supplier_name": 0.9615,
+    "customer_name": 0.9615,
+    "subtotal": 0.9615,
+    "tax": 0.9615,
+    "total": 1.0,
+    "currency": 1.0
+  },
+  "field_accuracy_by_category": {
+    "csv": 1.0,
+    "digital_pdf": 1.0,
+    "image": 0.925,
+    "planted_error": 1.0,
+    "scanned_pdf": 0.9167,
+    "xls": 1.0,
+    "xlsx": 1.0
+  },
+  "line_item_accuracy": 0.9933,
+  "documents_all_fields_correct": "24/26",
+  "validation_planted_errors_caught": "4/4",
+  "validation_false_error_rate_on_clean_docs": "2/22",
+  "processing_time_s": {
+    "mean": 0.233,
+    "median": 0.004,
+    "p95": 1.011,
+    "max": 1.998,
+    "by_category_mean": {
+      "csv": 0.003,
+      "digital_pdf": 0.003,
+      "image": 0.385,
+      "planted_error": 0.002,
+      "scanned_pdf": 1.342,
+      "xls": 0.006,
+      "xlsx": 0.028
+    }
+  }
+}
