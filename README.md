@@ -20,7 +20,7 @@ Built for the Care Guide AI Engineer assessment. Measured results are in
 | **4. Backend API** | FastAPI: upload (multi-file, streamed, size-limited), status with page progress, structured result, pages, history, original file, manual corrections, reprocess one, reprocess all failed, search, stats. OCR and AI run in **Redis + RQ background workers** with retries and back-off. OpenAPI docs at `/docs`. |
 | **5. Database & search** | PostgreSQL 16 + pgvector: documents, per-page text, **versioned extractions** (model output and every manual correction, with a field-level diff), validation issues, append-only processing events, text chunks with embeddings. **Keyword** search (weighted `tsvector`, GIN), **semantic** search (HNSW cosine), **hybrid** (reciprocal-rank fusion), plus filters on status, supplier, customer, currency, type, date range and amount range. |
 | **6. Frontend** | Next.js 16: drag-and-drop multi-upload, live progress, documents table with filters, review page (validation issues, editable fields with confidence, editable line items, extracted text per page, history, JSON), search page. |
-| **7. Tests & evaluation** | 88 pytest tests across processing, OCR, spreadsheets, extraction, validation, API and failure cases. Labelled dataset generator, held-out set with unseen layouts, evaluation and large-document benchmark scripts with committed results. |
+| **7. Tests & evaluation** | 89 pytest tests across processing, OCR, spreadsheets, extraction, validation, API and failure cases. Labelled dataset generator, held-out set with unseen layouts, evaluation and large-document benchmark scripts with committed results. |
 
 ## Architecture
 

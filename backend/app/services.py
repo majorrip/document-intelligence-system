@@ -166,6 +166,8 @@ def process_document(doc_id: str, extractor: str | None = None) -> str:
             ext = _new_version(db, doc, source=result.method, model=result.model, data=result.data.model_dump(),
                                confidence=result.confidence)
             doc.extraction_method = result.method
+            if result.llm_error:
+                event(db, doc.id, "llm_fallback", {"error": result.llm_error})
             event(db, doc.id, "extracted", {"method": result.method, "model": result.model, "notes": result.notes}, t_ext)
 
             issues = _apply_result(db, doc, ext, result.data, result.confidence)

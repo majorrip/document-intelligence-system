@@ -31,6 +31,6 @@ file browser. Optionally set `ANTHROPIC_API_KEY` in `.env` to show the Claude ex
    number, then add a filter (currency GBP or a date range).
 10. **API (30 s).** In http://localhost:8000/docs show the endpoints and run
     `GET /api/documents/{id}/result`.
-11. **Tests and evaluation (45 s).** Run `cd backend && pytest -q` (88 passed). Open
+11. **Tests and evaluation (45 s).** Run `cd backend && pytest -q` (89 passed). Open
     EVALUATION.md: main-set and held-out accuracy, every incorrect extraction routed to review,
     the 1,000-page benchmark, and what was not measured.

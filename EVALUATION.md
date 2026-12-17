@@ -10,7 +10,7 @@ python scripts/generate_dataset.py --holdout --seed 99 --out eval/holdout   # he
 python eval/evaluate.py --dataset eval/dataset --out eval/results --extractor heuristic
 python eval/evaluate.py --dataset eval/holdout --out eval/results_holdout --extractor heuristic
 python eval/benchmark.py --out eval/results                          # 1,000-page PDF + 50-page scan
-cd backend && pytest -q                                              # 88 automated tests
+cd backend && pytest -q                                              # 89 automated tests
 ```
 
 `evaluate.py` calls the same `parse_document → extract → validate` code that the worker runs.
@@ -127,12 +127,12 @@ Not measured: Claude latency per document (no API key in the build environment).
 
 ## 5. Automated tests
 
-`cd backend && pytest -q` → **88 passed** (JUnit XML in `eval/results/pytest-junit.xml`).
+`cd backend && pytest -q` → **89 passed** (JUnit XML in `eval/results/pytest-junit.xml`).
 
 | Area | Tests | What they cover |
 |---|---|---|
 | Document processing & OCR (`test_processing.py`) | 27 | type sniffing vs. misleading extensions, digital/multi-page/scanned PDF, JPG/PNG, multi-frame TIFF, multi-sheet XLSX, XLS, semicolon CSV, corrupted and empty files, deskew, low-resolution upscaling |
-| Extraction (`test_extraction.py`) | 29 | amount/date/currency parsing, every field on 8 formats, missing values stay null, Claude output parsing, **hallucinated values flagged**, fallback when the API fails, long-document windowing |
+| Extraction (`test_extraction.py`) | 30 | amount/date/currency parsing, every field on 8 formats, missing values stay null, Claude output parsing, **hallucinated values flagged**, fallback when the API fails, long-document windowing |
 | Validation (`test_validation.py`) | 12 | every rule, tolerances, duplicates |
 | API (`test_api.py`) | 18 | upload → result, failure visibility, 415/413, partial batches, duplicates, filters, all search modes, SQL-injection-style input, corrections with versioning and re-validation, reprocess one / all failed, API key |
 | Search embeddings (`test_embeddings.py`) | 2 | similarity ordering, chunking |
