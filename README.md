@@ -87,6 +87,7 @@ Set `SYNC_PROCESSING=true` to run jobs inline without Redis.
 ```bash
 cd backend && pytest -q                            # needs a reachable Postgres (TEST_DATABASE_URL)
 python eval/evaluate.py --extractor heuristic      # or --extractor llm with ANTHROPIC_API_KEY
+python eval/evaluate_live.py                       # Claude via the live demo (paced, resumable)
 python eval/benchmark.py
 ```
 
@@ -161,7 +162,7 @@ uploads, a gateway- or Redis-backed rate limiter, Alembic migrations, and per-te
 
 ## Limitations
 
-* Accuracy numbers are for the rule-based fallback extractor; the Claude path is not yet measured.
+* Claude (Haiku) accuracy was measured through the live demo (100% main set, 99.2% held-out), not the full pipeline.
 * The default model is Claude Haiku 5.5, chosen for low cost; larger models are not yet compared.
 * The labelled dataset is synthetic (30 documents plus 16 held out), so real invoices may score lower.
 * The [live demo](https://atifkarim.xyz/document-intelligence/) is a lightweight Claude-only version, not the full pipeline.
