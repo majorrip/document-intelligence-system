@@ -159,37 +159,15 @@ uploads, a gateway- or Redis-backed rate limiter, Alembic migrations, and per-te
   a clear reason. Failed documents can be re-queued one by one or in bulk.
 * Every step is logged as a `processing_events` row with its duration, for auditing and debugging.
 
-## Limitations (honest list)
+## Limitations
 
-* **Measured accuracy is for the deterministic extractor, not Claude.** All numbers in
-  [EVALUATION.md](EVALUATION.md) come from `--extractor heuristic`, because no API key was available
-  where the evaluation was run. The Claude path is covered by unit tests with a mocked API. To
-  measure it: `ANTHROPIC_API_KEY=... python eval/evaluate.py --extractor llm --out eval/results_llm`.
-* **Default model is Claude Haiku 5.5 (`claude-haiku-5-5`, effort `low`), chosen for lowest API
-  cost.** Its accuracy on hard scans and unusual layouts is not yet measured against larger models;
-  set `ANTHROPIC_MODEL=claude-sonnet-5-5` if Haiku is not accurate enough.
-* **Schema-limit bug, now fixed.** The first version's structured-output schema had 20 nullable
-  parameters, above the API's limit of 16, so every Claude call was rejected and the app fell back
-  to the heuristic extractor without visible notice. Fixed in PR #1 (12 nullable parameters, guarded
-  by a test). Fallbacks are now logged as errors and recorded as an `llm_fallback` event in the
-  document history.
-* **The labelled dataset is synthetic** (`scripts/generate_dataset.py`): 30 documents plus a 16-document
-  held-out set with unseen layouts. Real supplier invoices are more varied, so expect lower accuracy
-  on them; a few hundred real, labelled invoices would be the next step.
-* **The live demo at [atifkarim.xyz/document-intelligence](https://atifkarim.xyz/document-intelligence/)
-  is a lightweight version.** It sends a document straight to Claude (Haiku) through a small,
-  rate-limited PHP endpoint so reviewers can try extraction in the browser. It does not run this
-  repository's full pipeline (Tesseract OCR, Redis workers, PostgreSQL, validation history, search).
-  Run the Docker setup above for the complete system.
-* One document is treated as one invoice. A PDF containing many invoices would need splitting
-  (detect invoice boundaries per page, then extract per segment).
-* For very long documents only the first and last parts are sent to the LLM (header and
-  totals); line items in the middle of a 1,000-page invoice come from the deterministic parser.
-* The hashed n-gram embedding fallback finds fuzzy and partial matches but not synonyms; the
-  neural model (bge-small via fastembed, the Docker default) does.
-* OCR is English (`OCR_LANG`); Bangla invoices would need `tesseract-ocr-ben`.
-* The frontend Docker image was not built in the original build environment (its `next build`
-  passes, and CI builds it); the API image was built and smoke-tested.
+* Accuracy numbers are for the rule-based fallback extractor; the Claude path is not yet measured.
+* The default model is Claude Haiku 5.5, chosen for low cost; larger models are not yet compared.
+* The labelled dataset is synthetic (30 documents plus 16 held out), so real invoices may score lower.
+* The [live demo](https://atifkarim.xyz/document-intelligence/) is a lightweight Claude-only version, not the full pipeline.
+* One file is treated as one invoice, and OCR is English only.
+
+More detail, including the fixed schema-limit bug, is in [EVALUATION.md](EVALUATION.md#known-limitations-detail).
 
 ## Repository layout
 
