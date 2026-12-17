@@ -17,10 +17,11 @@ cd backend && pytest -q                                              # 89 automa
 
 ## Read this first: what was and was not measured
 
-* **Extractor measured: the deterministic (heuristic) extractor.** No Anthropic API key was
-  available in the build environment, so the Claude extraction path (`EXTRACTOR=llm`) is covered
-  by unit tests with a mocked API, not by a measured accuracy run. To measure it:
-  `ANTHROPIC_API_KEY=... python eval/evaluate.py --extractor llm --out eval/results_llm`.
+* **Two extractors were measured.** Sections 1 to 5 measure the deterministic (heuristic)
+  extractor run in-process, because no Anthropic API key was available in the build environment.
+  Claude (Haiku 5.5) was then measured separately through the live web demo, which holds the key
+  (section 1b). The demo skips this repository's local OCR, image clean-up and duplicate check, so
+  1b measures Claude's extraction on the same files, not the full pipeline.
 * **The dataset is synthetic.** `scripts/generate_dataset.py` renders invoices with known ground
   truth: digital PDFs in 4 layouts, scanned PDFs, phone-photo style JPG/PNG/TIFF (rotation, noise,
   uneven light, blur, low resolution), XLSX (one- and two-sheet), legacy XLS and CSV exports, a
@@ -65,6 +66,40 @@ scanned 87.5%, digital PDF 84.4%, photos 81.3%.
   and the reason the production path is an LLM.
 * Low-resolution photos: OCR turned `Supplier:` into `Suppiter:`, so the label was missed.
 * One poor scan misread a digit (13,710.80 → 13,710.60) and dropped an invoice number.
+
+## 1b. Claude extraction (Haiku 5.5, measured through the live demo)
+
+```bash
+python eval/evaluate_live.py --dataset eval/dataset --out eval/results_live
+python eval/evaluate_live.py --dataset eval/holdout --out eval/results_live
+```
+
+`evaluate_live.py` uploads each labelled file to
+[atifkarim.xyz/document-intelligence](https://atifkarim.xyz/document-intelligence/), the public demo
+of this system, and scores the answer with the same rules as `evaluate.py`. The demo sends PDFs and
+images straight to Claude (it reads scans and photos itself) and turns CSV/XLSX into text first,
+with the same JSON schema and validation rules as the backend. It paces itself to the demo's limit
+of 5 calls per 10 minutes. Run on 17 Dec 2026; raw answers are in `eval/results_live/`.
+
+| | Main set | Held-out set |
+|---|---|---|
+| Documents scored | 24 | 16 |
+| **All fields** | **100%** | **99.2%** |
+| Line items (qty + amount, in order) | 100% | 100% |
+| Documents with every field correct | 24 / 24 | 15 / 16 |
+| Planted errors caught | 3 / 3 | n/a |
+| False errors on clean documents | 0 / 20 | 0 / 16 |
+| Wrong extractions sent to review | n/a (none wrong) | 1 / 1 |
+| Time per document (mean, incl. upload) | 6.8 s | 6.3 s |
+
+Compared with the heuristic extractor (section 1), Claude closes the gap on the held-out layouts
+(87.5% to 99.2%) and on low-quality scans and photos. Its one miss: on a held-out PDF it returned no
+currency, and validation flagged the document for review as designed.
+
+Not comparable, and disclosed: the demo rejects TIFF and legacy XLS, so the main-set score covers 24
+of the 26 valid documents (the full system handles both). The demo has no database, so the duplicate
+planted error was not checked. The 4 corrupted files were all rejected cleanly. Claude Sonnet was not
+measured.
 
 ## 2. Does validation catch the problems? (the safety net)
 
@@ -123,7 +158,7 @@ The benchmark found a real bug: Tesseract's own OpenMP threads multiplied by our
 pool made a 1-second page take more than 10 minutes. The fix (`OMP_THREAD_LIMIT=1` per Tesseract
 process, plus a per-page OCR timeout) is in `backend/app/processing/ocr.py`.
 
-Not measured: Claude latency per document (no API key in the build environment).
+Claude latency through the live demo: 6.3 to 6.8 s per document on average, including the upload (section 1b).
 
 ## 5. Automated tests
 
@@ -139,9 +174,10 @@ Not measured: Claude latency per document (no API key in the build environment).
 
 ## Known limitations (detail)
 
-* **Claude extraction is not measured.** Every number above comes from `--extractor heuristic`,
-  because no API key was available where the evaluation ran. The Claude path is covered by unit
-  tests with a mocked API. To measure it:
+* **Claude was measured through the live demo, not the full pipeline.** Section 1b ran every
+  labelled file through the web demo, which sends files straight to Claude and skips local OCR,
+  image clean-up and the duplicate check. TIFF and XLS files were not covered there. To measure the
+  full pipeline with Claude:
   `ANTHROPIC_API_KEY=... python eval/evaluate.py --extractor llm --out eval/results_llm`.
 * **Default model.** Claude Haiku 5.5 (`claude-haiku-5-5`, effort `low`) keeps API cost low. Set
   `ANTHROPIC_MODEL=claude-sonnet-5-5` if it is not accurate enough on hard scans.

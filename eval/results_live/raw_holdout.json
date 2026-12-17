@@ -1,0 +1,1228 @@
+{
+ "holdout_alt_0.xlsx": {
+  "http": 200,
+  "body": {
+   "file": "holdout_alt_0.xlsx",
+   "bytes": 5398,
+   "file_type": "xlsx",
+   "source": "live",
+   "method": "llm",
+   "model": "claude-haiku-5-5",
+   "data": {
+    "invoice_number": "INV/2026/5970",
+    "invoice_date": "2026-03-06",
+    "supplier_name": "Globex Logistics",
+    "customer_name": "Green Valley School",
+    "subtotal": 4710.94,
+    "tax": 235.55,
+    "total": 4946.49,
+    "currency": "EUR",
+    "line_items": [
+     {
+      "description": "Disinfectant wipes",
+      "quantity": 5,
+      "unit_price": 73.02,
+      "amount": 365.1
+     },
+     {
+      "description": "Wheelchair cushion",
+      "quantity": 1,
+      "unit_price": 313.6,
+      "amount": 313.6
+     },
+     {
+      "description": "Hand sanitiser 5L",
+      "quantity": 3,
+      "unit_price": 362.8,
+      "amount": 1088.4
+     },
+     {
+      "description": "Bandage roll 10cm",
+      "quantity": 25,
+      "unit_price": 78.98,
+      "amount": 1974.5
+     },
+     {
+      "description": "Software licence (annual)",
+      "quantity": 10,
+      "unit_price": 33.65,
+      "amount": 336.5
+     },
+     {
+      "description": "Nitrile gloves (100 pcs)",
+      "quantity": 2,
+      "unit_price": 316.42,
+      "amount": 632.84
+     }
+    ]
+   },
+   "confidence": {
+    "invoice_number": 0.95,
+    "invoice_date": 0.95,
+    "supplier_name": 0.95,
+    "customer_name": 0.95,
+    "subtotal": 0.95,
+    "tax": 0.95,
+    "total": 0.95,
+    "currency": 0.95
+   },
+   "evidence": {
+    "invoice_number": "Invoice # | INV/2026/5970",
+    "invoice_date": "Invoice Date | 06 Mar 2026",
+    "supplier_name": "Vendor | Globex Logistics",
+    "customer_name": "Client | Green Valley School",
+    "subtotal": "Net Amount | 4710.94",
+    "tax": "VAT | 235.55",
+    "total": "Amount Due | 4946.49",
+    "currency": "Currency | EUR"
+   },
+   "notes": [
+    "Line amounts sum to 4710.94, which matches Net Amount; the line-item arithmetic was checked and is consistent.",
+    "Line-item unit price times quantity was not individually verified against amounts beyond the sum check; values copied as printed.",
+    "Net Amount is labelled as subtotal and VAT as tax; the VAT figure is an absolute amount, not a rate."
+   ],
+   "ms": 3240,
+   "issues": [],
+   "status": "processed"
+  },
+  "s": 4.44
+ },
+ "holdout_alt_1.xlsx": {
+  "http": 200,
+  "body": {
+   "file": "holdout_alt_1.xlsx",
+   "bytes": 5223,
+   "file_type": "xlsx",
+   "source": "live",
+   "method": "llm",
+   "model": "claude-haiku-5-5",
+   "data": {
+    "invoice_number": "CG-5977-A",
+    "invoice_date": "2026-10-18",
+    "supplier_name": "Summit Facility Care",
+    "customer_name": "Lakeside Pharmacy",
+    "subtotal": 961.38,
+    "tax": 72.1,
+    "total": 1033.48,
+    "currency": "EUR",
+    "line_items": [
+     {
+      "description": "Printer paper A4 (box)",
+      "quantity": 2,
+      "unit_price": 224.46,
+      "amount": 448.92
+     },
+     {
+      "description": "Hand sanitiser 5L",
+      "quantity": 3,
+      "unit_price": 170.82,
+      "amount": 512.46
+     }
+    ]
+   },
+   "confidence": {
+    "invoice_number": 0.95,
+    "invoice_date": 0.95,
+    "supplier_name": 0.95,
+    "customer_name": 0.95,
+    "subtotal": 0.95,
+    "tax": 0.75,
+    "total": 0.95,
+    "currency": 0.95
+   },
+   "evidence": {
+    "invoice_number": "Invoice # | CG-5977-A",
+    "invoice_date": "Invoice Date | 18 Oct 2026",
+    "supplier_name": "Vendor | Summit Facility Care",
+    "customer_name": "Client | Lakeside Pharmacy",
+    "subtotal": "Net Amount | 961.38",
+    "tax": "VAT | 72.09999999999999",
+    "total": "Amount Due | 1033.48",
+    "currency": "Currency | EUR"
+   },
+   "notes": [
+    "VAT value is stored with floating-point artifact (72.09999999999999); normalised to 72.1.",
+    "Line amounts sum to 961.38, matching the net amount; 961.38 + 72.10 = 1033.48, consistent with the amount due."
+   ],
+   "ms": 3173,
+   "issues": [],
+   "status": "processed"
+  },
+  "s": 4.4
+ },
+ "holdout_digital_l4_0.pdf": {
+  "http": 200,
+  "body": {
+   "file": "holdout_digital_l4_0.pdf",
+   "bytes": 2183,
+   "file_type": "pdf",
+   "pages": 1,
+   "source": "live",
+   "method": "llm",
+   "model": "claude-haiku-5-5",
+   "data": {
+    "invoice_number": "INV/2026/4500",
+    "invoice_date": "2026-08-25",
+    "supplier_name": "Summit Facility Care",
+    "customer_name": "Sunrise Clinic",
+    "subtotal": 8627.77,
+    "tax": 647.08,
+    "total": 9274.85,
+    "currency": "BDT",
+    "line_items": [
+     {
+      "description": "Delivery charge",
+      "quantity": 3,
+      "unit_price": 270.55,
+      "amount": 811.65
+     },
+     {
+      "description": "Nitrile gloves (100 pcs)",
+      "quantity": 3,
+      "unit_price": 61.69,
+      "amount": 185.07
+     },
+     {
+      "description": "Nitrile gloves (100 pcs)",
+      "quantity": 5,
+      "unit_price": 328.61,
+      "amount": 1643.05
+     },
+     {
+      "description": "Software licence (annual)",
+      "quantity": 25,
+      "unit_price": 91.36,
+      "amount": 2284.0
+     },
+     {
+      "description": "Software licence (annual)",
+      "quantity": 10,
+      "unit_price": 370.4,
+      "amount": 3704.0
+     }
+    ]
+   },
+   "confidence": {
+    "invoice_number": 0.95,
+    "invoice_date": 0.95,
+    "supplier_name": 0.95,
+    "customer_name": 0.95,
+    "subtotal": 0.95,
+    "tax": 0.95,
+    "total": 0.95,
+    "currency": 0.95
+   },
+   "evidence": {
+    "invoice_number": "Inv. No.: INV/2026/4500",
+    "invoice_date": "Date of Issue: 25 Aug 2026",
+    "supplier_name": "Summit Facility Care SERVICE INVOICE",
+    "customer_name": "BILLED TO DETAILS Sunrise Clinic",
+    "subtotal": "Total before tax 8,627.77",
+    "tax": "HST 647.08",
+    "total": "Balance Due BDT 9,274.85",
+    "currency": "Balance Due BDT 9,274.85"
+   },
+   "notes": [
+    "The quantity column is labelled 'Hrs' but the rows are products and licences; values were read as quantities.",
+    "Line totals, subtotal, tax and total are arithmetically consistent (8627.77 + 647.08 = 9274.85)."
+   ],
+   "ms": 3804,
+   "issues": [],
+   "status": "processed"
+  },
+  "s": 5.27
+ },
+ "holdout_digital_l4_2.pdf": {
+  "http": 200,
+  "body": {
+   "file": "holdout_digital_l4_2.pdf",
+   "bytes": 2040,
+   "file_type": "pdf",
+   "pages": 1,
+   "source": "live",
+   "method": "llm",
+   "model": "claude-haiku-5-5",
+   "data": {
+    "invoice_number": "004514",
+    "invoice_date": "2026-03-15",
+    "supplier_name": "Summit Facility Care",
+    "customer_name": "Cottage Home Care",
+    "subtotal": 472.76,
+    "tax": 23.64,
+    "total": 496.4,
+    "currency": "EUR",
+    "line_items": [
+     {
+      "description": "Staff training session",
+      "quantity": 1,
+      "unit_price": 12.44,
+      "amount": 12.44
+     },
+     {
+      "description": "Wheelchair cushion",
+      "quantity": 12,
+      "unit_price": 38.36,
+      "amount": 460.32
+     }
+    ]
+   },
+   "confidence": {
+    "invoice_number": 0.95,
+    "invoice_date": 0.95,
+    "supplier_name": 0.95,
+    "customer_name": 0.95,
+    "subtotal": 0.95,
+    "tax": 0.95,
+    "total": 0.95,
+    "currency": 0.95
+   },
+   "evidence": {
+    "invoice_number": "Inv. No.: 004514",
+    "invoice_date": "Date of Issue: 15 Mar 2026",
+    "supplier_name": "Summit Facility Care SERVICE INVOICE",
+    "customer_name": "BILLED TO Cottage Home Care",
+    "subtotal": "Total before tax €472.76",
+    "tax": "HST €23.64",
+    "total": "Balance Due EUR €496.40",
+    "currency": "Balance Due EUR €496.40"
+   },
+   "notes": [
+    "Line items sum to 472.76 and subtotal + HST equals 496.40, consistent with the printed totals.",
+    "Invoice number printed as 004514 with leading zero retained."
+   ],
+   "ms": 3075,
+   "issues": [],
+   "status": "processed"
+  },
+  "s": 4.57
+ },
+ "holdout_digital_l4_4.pdf": {
+  "http": 200,
+  "body": {
+   "file": "holdout_digital_l4_4.pdf",
+   "bytes": 2059,
+   "file_type": "pdf",
+   "pages": 1,
+   "source": "live",
+   "method": "llm",
+   "model": "claude-haiku-5-5",
+   "data": {
+    "invoice_number": "CG-4528-A",
+    "invoice_date": "2026-06-13",
+    "supplier_name": "Bengal Tech Solutions",
+    "customer_name": "Lakeside Pharmacy",
+    "subtotal": 437.6,
+    "tax": 87.52,
+    "total": 525.12,
+    "currency": "USD",
+    "line_items": [
+     {
+      "description": "Monthly cleaning service",
+      "quantity": 1,
+      "unit_price": 66.36,
+      "amount": 66.36
+     },
+     {
+      "description": "Software licence (annual)",
+      "quantity": 2,
+      "unit_price": 185.62,
+      "amount": 371.24
+     }
+    ]
+   },
+   "confidence": {
+    "invoice_number": 0.95,
+    "invoice_date": 0.95,
+    "supplier_name": 0.95,
+    "customer_name": 0.95,
+    "subtotal": 0.95,
+    "tax": 0.95,
+    "total": 0.95,
+    "currency": 0.95
+   },
+   "evidence": {
+    "invoice_number": "Inv. No.: CG-4528-A",
+    "invoice_date": "Date of Issue: 13 Jun 2026",
+    "supplier_name": "Bengal Tech Solutions SERVICE INVOICE",
+    "customer_name": "BILLED TO DETAILS Lakeside Pharmacy",
+    "subtotal": "Total before tax $437.60",
+    "tax": "HST $87.52",
+    "total": "Balance Due USD $525.12",
+    "currency": "Balance Due USD $525.12"
+   },
+   "notes": [
+    "Column header reads 'Hrs' although the lines are a monthly service and an annual licence; quantity values copied as printed.",
+    "Arithmetic checks: line amounts sum to 437.60, and 437.60 plus HST 87.52 equals 525.12."
+   ],
+   "ms": 3935,
+   "issues": [],
+   "status": "processed"
+  },
+  "s": 5.26
+ },
+ "holdout_digital_l4_6.pdf": {
+  "http": 200,
+  "body": {
+   "file": "holdout_digital_l4_6.pdf",
+   "bytes": 2213,
+   "file_type": "pdf",
+   "pages": 1,
+   "source": "live",
+   "method": "llm",
+   "model": "claude-haiku-5-5",
+   "data": {
+    "invoice_number": "CG-4542-A",
+    "invoice_date": "2026-05-08",
+    "supplier_name": "Riverside Medical Supply",
+    "customer_name": "Hillview Elderly Care",
+    "subtotal": 11527.32,
+    "tax": 864.55,
+    "total": 12391.87,
+    "currency": "BDT",
+    "line_items": [
+     {
+      "description": "Nitrile gloves (100 pcs)",
+      "quantity": 12,
+      "unit_price": 366.53,
+      "amount": 4398.36
+     },
+     {
+      "description": "Consulting hours",
+      "quantity": 2,
+      "unit_price": 396.05,
+      "amount": 792.1
+     },
+     {
+      "description": "Delivery charge",
+      "quantity": 12,
+      "unit_price": 347.33,
+      "amount": 4167.96
+     },
+     {
+      "description": "Delivery charge",
+      "quantity": 5,
+      "unit_price": 384.4,
+      "amount": 1922.0
+     },
+     {
+      "description": "Face masks (50 pcs)",
+      "quantity": 5,
+      "unit_price": 49.38,
+      "amount": 246.9
+     }
+    ]
+   },
+   "confidence": {
+    "invoice_number": 0.95,
+    "invoice_date": 0.95,
+    "supplier_name": 0.95,
+    "customer_name": 0.95,
+    "subtotal": 0.95,
+    "tax": 0.95,
+    "total": 0.95,
+    "currency": 0.95
+   },
+   "evidence": {
+    "invoice_number": "Inv. No.: CG-4542-A",
+    "invoice_date": "Date of Issue: 08 May 2026",
+    "supplier_name": "Riverside Medical Supply SERVICE INVOICE",
+    "customer_name": "BILLED TO DETAILS Hillview Elderly Care",
+    "subtotal": "Total before tax 11,527.32",
+    "tax": "HST 864.55",
+    "total": "Balance Due BDT 12,391.87",
+    "currency": "Balance Due BDT 12,391.87"
+   },
+   "notes": [
+    "The Hrs column is used for all line quantities, including non-hour items such as gloves, delivery and masks.",
+    "Line amounts sum to 11527.32 and subtotal plus HST equals 12391.87, consistent with the printed totals.",
+    "Two separate 'Delivery charge' lines appear with different quantities and rates; both copied as printed."
+   ],
+   "ms": 4464,
+   "issues": [],
+   "status": "processed"
+  },
+  "s": 6.09
+ },
+ "holdout_digital_l5_1.pdf": {
+  "http": 200,
+  "body": {
+   "file": "holdout_digital_l5_1.pdf",
+   "bytes": 2244,
+   "file_type": "pdf",
+   "pages": 1,
+   "source": "live",
+   "method": "llm",
+   "model": "claude-haiku-5-5",
+   "data": {
+    "invoice_number": "INV/2026/4507",
+    "invoice_date": "2026-11-01",
+    "supplier_name": "Initech Software",
+    "customer_name": "Metro Health Partners",
+    "subtotal": 18499.93,
+    "tax": 2774.99,
+    "total": 21274.92,
+    "currency": "USD",
+    "line_items": [
+     {
+      "description": "USB-C cable 2m",
+      "quantity": 1,
+      "unit_price": 212.13,
+      "amount": 212.13
+     },
+     {
+      "description": "Printer paper A4 (box)",
+      "quantity": 1,
+      "unit_price": 122.69,
+      "amount": 122.69
+     },
+     {
+      "description": "Nitrile gloves (100 pcs)",
+      "quantity": 12,
+      "unit_price": 93.29,
+      "amount": 1119.48
+     },
+     {
+      "description": "Software licence (annual)",
+      "quantity": 25,
+      "unit_price": 234.36,
+      "amount": 5859.0
+     },
+     {
+      "description": "Consulting hours",
+      "quantity": 25,
+      "unit_price": 439.57,
+      "amount": 10989.25
+     },
+     {
+      "description": "Monthly cleaning service",
+      "quantity": 2,
+      "unit_price": 98.69,
+      "amount": 197.38
+     }
+    ]
+   },
+   "confidence": {
+    "invoice_number": 0.95,
+    "invoice_date": 0.4,
+    "supplier_name": 0.95,
+    "customer_name": 0.95,
+    "subtotal": 0.95,
+    "tax": 0.95,
+    "total": 0.95,
+    "currency": 0.4
+   },
+   "evidence": {
+    "invoice_number": "Number INV/2026/4507",
+    "invoice_date": "Issued 01/11/2026",
+    "supplier_name": "Vendor Initech Software",
+    "customer_name": "Client Metro Health Partners",
+    "subtotal": "Net total $18,499.93",
+    "tax": "VAT (15%) $2,774.99",
+    "total": "Total payable $21,274.92",
+    "currency": "$21,274.92"
+   },
+   "notes": [
+    "Invoice date 01/11/2026 is ambiguous: read as DD/MM/YYYY (2026-11-01); MM/DD would give 2026-01-11. Confirm with the issuer.",
+    "Currency is inferred from $ symbol with no country context, so it is set to USD with low confidence.",
+    "Arithmetic checks: line amounts sum to 18499.93 net, VAT at 15% is 2774.99, and total is 21274.92; all consistent."
+   ],
+   "ms": 4881,
+   "issues": [
+    {
+     "code": "low_confidence",
+     "sev": "warning",
+     "msg": "'invoice_date' was extracted with low confidence (0.40).",
+     "field": "invoice_date"
+    },
+    {
+     "code": "low_confidence",
+     "sev": "warning",
+     "msg": "'currency' was extracted with low confidence (0.40).",
+     "field": "currency"
+    }
+   ],
+   "status": "needs_review"
+  },
+  "s": 6.59
+ },
+ "holdout_digital_l5_3.pdf": {
+  "http": 200,
+  "body": {
+   "file": "holdout_digital_l5_3.pdf",
+   "bytes": 2139,
+   "file_type": "pdf",
+   "pages": 1,
+   "source": "live",
+   "method": "llm",
+   "model": "claude-haiku-5-5",
+   "data": {
+    "invoice_number": "INV/2026/4521",
+    "invoice_date": "2026-03-09",
+    "supplier_name": "Summit Facility Care",
+    "customer_name": "Hillview Elderly Care",
+    "subtotal": 6231.02,
+    "tax": 311.55,
+    "total": 6542.57,
+    "currency": null,
+    "line_items": [
+     {
+      "description": "Software licence (annual)",
+      "quantity": 2,
+      "unit_price": 236.48,
+      "amount": 472.96
+     },
+     {
+      "description": "Disinfectant wipes",
+      "quantity": 1,
+      "unit_price": 288.91,
+      "amount": 288.91
+     },
+     {
+      "description": "Office chair ergonomic",
+      "quantity": 5,
+      "unit_price": 246.37,
+      "amount": 1231.85
+     },
+     {
+      "description": "Staff training session",
+      "quantity": 10,
+      "unit_price": 423.73,
+      "amount": 4237.3
+     }
+    ]
+   },
+   "confidence": {
+    "invoice_number": 0.95,
+    "invoice_date": 0.4,
+    "supplier_name": 0.95,
+    "customer_name": 0.95,
+    "subtotal": 0.95,
+    "tax": 0.95,
+    "total": 0.95,
+    "currency": 0.0
+   },
+   "evidence": {
+    "invoice_number": "Number INV/2026/4521",
+    "invoice_date": "Issued 09/03/2026",
+    "supplier_name": "Vendor Summit Facility Care",
+    "customer_name": "Client Hillview Elderly Care",
+    "subtotal": "Net total 6,231.02",
+    "tax": "VAT (5%) 311.55",
+    "total": "Total payable 6,542.57",
+    "currency": null
+   },
+   "notes": [
+    "Invoice date 09/03/2026 is ambiguous (DD/MM or MM/DD); read as 2026-03-09 with low confidence.",
+    "No currency symbol or ISO code appears in the document, so currency is left null.",
+    "Line amounts, subtotal, VAT at 5% and total were checked and are arithmetically consistent."
+   ],
+   "ms": 4547,
+   "issues": [
+    {
+     "code": "missing_field",
+     "sev": "warning",
+     "msg": "Field 'currency' was not found.",
+     "field": "currency"
+    },
+    {
+     "code": "low_confidence",
+     "sev": "warning",
+     "msg": "'invoice_date' was extracted with low confidence (0.40).",
+     "field": "invoice_date"
+    }
+   ],
+   "status": "needs_review"
+  },
+  "s": 6.11
+ },
+ "holdout_digital_l5_5.pdf": {
+  "http": 200,
+  "body": {
+   "file": "holdout_digital_l5_5.pdf",
+   "bytes": 2035,
+   "file_type": "pdf",
+   "pages": 1,
+   "source": "live",
+   "method": "llm",
+   "model": "claude-haiku-5-5",
+   "data": {
+    "invoice_number": "CG-4535-A",
+    "invoice_date": "2026-04-21",
+    "supplier_name": "Dhaka Print House",
+    "customer_name": "Sunrise Clinic",
+    "subtotal": 888.05,
+    "tax": 88.81,
+    "total": 976.86,
+    "currency": "GBP",
+    "line_items": [
+     {
+      "description": "Nitrile gloves (100 pcs)",
+      "quantity": 10,
+      "unit_price": 85.31,
+      "amount": 853.1
+     },
+     {
+      "description": "Toner cartridge HP 26A",
+      "quantity": 5,
+      "unit_price": 6.99,
+      "amount": 34.95
+     }
+    ]
+   },
+   "confidence": {
+    "invoice_number": 0.95,
+    "invoice_date": 0.95,
+    "supplier_name": 0.95,
+    "customer_name": 0.95,
+    "subtotal": 0.95,
+    "tax": 0.95,
+    "total": 0.95,
+    "currency": 0.95
+   },
+   "evidence": {
+    "invoice_number": "Number CG-4535-A",
+    "invoice_date": "Issued 21/04/2026",
+    "supplier_name": "Vendor Dhaka Print House",
+    "customer_name": "Client Sunrise Clinic",
+    "subtotal": "Net total £888.05",
+    "tax": "VAT (10%) £88.81",
+    "total": "Total payable £976.86",
+    "currency": "Total payable £976.86"
+   },
+   "notes": [
+    "Arithmetic checks: line amounts, net total, 10% VAT and total payable are all consistent.",
+    "Supplier name suggests a Bangladeshi business but the document is priced in GBP; currency taken from the £ symbol as printed."
+   ],
+   "ms": 4463,
+   "issues": [],
+   "status": "processed"
+  },
+  "s": 5.82
+ },
+ "holdout_digital_l5_7.pdf": {
+  "http": 200,
+  "body": {
+   "file": "holdout_digital_l5_7.pdf",
+   "bytes": 2168,
+   "file_type": "pdf",
+   "pages": 1,
+   "source": "live",
+   "method": "llm",
+   "model": "claude-haiku-5-5",
+   "data": {
+    "invoice_number": "004549",
+    "invoice_date": "2026-07-14",
+    "supplier_name": "Bengal Tech Solutions",
+    "customer_name": "Sunrise Clinic",
+    "subtotal": 16475.48,
+    "tax": 1235.66,
+    "total": 17711.14,
+    "currency": "USD",
+    "line_items": [
+     {
+      "description": "Bandage roll 10cm",
+      "quantity": 12,
+      "unit_price": 433.79,
+      "amount": 5205.48
+     },
+     {
+      "description": "Face masks (50 pcs)",
+      "quantity": 1,
+      "unit_price": 227.41,
+      "amount": 227.41
+     },
+     {
+      "description": "Bandage roll 10cm",
+      "quantity": 25,
+      "unit_price": 240.89,
+      "amount": 6022.25
+     },
+     {
+      "description": "Wheelchair cushion",
+      "quantity": 12,
+      "unit_price": 396.95,
+      "amount": 4763.4
+     },
+     {
+      "description": "Disinfectant wipes",
+      "quantity": 2,
+      "unit_price": 128.47,
+      "amount": 256.94
+     }
+    ]
+   },
+   "confidence": {
+    "invoice_number": 0.95,
+    "invoice_date": 0.95,
+    "supplier_name": 0.95,
+    "customer_name": 0.95,
+    "subtotal": 0.95,
+    "tax": 0.95,
+    "total": 0.95,
+    "currency": 0.4
+   },
+   "evidence": {
+    "invoice_number": "Number 004549",
+    "invoice_date": "Issued 14/07/2026",
+    "supplier_name": "Vendor Bengal Tech Solutions",
+    "customer_name": "Client Sunrise Clinic",
+    "subtotal": "Net total $16,475.48",
+    "tax": "VAT (7.5%) $1,235.66",
+    "total": "Total payable $17,711.14",
+    "currency": "$433.79"
+   },
+   "notes": [
+    "Currency is shown only as $ with no country context; returned USD with low confidence.",
+    "Line item amounts sum to 16475.48, matching net total; 16475.48 + 1235.66 = 17711.14."
+   ],
+   "ms": 3070,
+   "issues": [
+    {
+     "code": "low_confidence",
+     "sev": "warning",
+     "msg": "'currency' was extracted with low confidence (0.40).",
+     "field": "currency"
+    }
+   ],
+   "status": "needs_review"
+  },
+  "s": 4.77
+ },
+ "holdout_eu_0.csv": {
+  "http": 200,
+  "body": {
+   "file": "holdout_eu_0.csv",
+   "bytes": 348,
+   "file_type": "csv",
+   "source": "live",
+   "method": "llm",
+   "model": "claude-haiku-5-5",
+   "data": {
+    "invoice_number": "INV-05900",
+    "invoice_date": "2026-01-19",
+    "supplier_name": "Contoso Cleaning Services",
+    "customer_name": "Green Valley School",
+    "subtotal": 2405.38,
+    "tax": 360.81,
+    "total": 2766.19,
+    "currency": "GBP",
+    "line_items": [
+     {
+      "description": "Monthly cleaning service",
+      "quantity": 10,
+      "unit_price": 187.44,
+      "amount": 1874.4
+     },
+     {
+      "description": "Toner cartridge HP 26A",
+      "quantity": 2,
+      "unit_price": 265.49,
+      "amount": 530.98
+     }
+    ]
+   },
+   "confidence": {
+    "invoice_number": 0.95,
+    "invoice_date": 0.95,
+    "supplier_name": 0.95,
+    "customer_name": 0.95,
+    "subtotal": 0.3,
+    "tax": 0.95,
+    "total": 0.95,
+    "currency": 0.95
+   },
+   "evidence": {
+    "invoice_number": "INV-05900;2026-01-19;Contoso Cleaning Services;Green Valley School;GBP",
+    "invoice_date": "INV-05900;2026-01-19;Contoso Cleaning Services",
+    "supplier_name": "2026-01-19;Contoso Cleaning Services;Green Valley School",
+    "customer_name": "Contoso Cleaning Services;Green Valley School;GBP",
+    "subtotal": "Net;VAT;Total ... 2.405,38;360,81;2.766,19",
+    "tax": "2.405,38;360,81;2.766,19",
+    "total": "360,81;2.766,19",
+    "currency": "Green Valley School;GBP;Monthly cleaning service"
+   },
+   "notes": [
+    "Numbers use European format (dot as thousands separator, comma as decimal); converted accordingly.",
+    "Subtotal, tax and total are repeated on each line row of the CSV; values are consistent across rows.",
+    "Line arithmetic checks: 10 x 187.44 = 1874.40 and 2 x 265.49 = 530.98; net 2405.38 equals their sum; VAT 360.81 is about 15% of net; total 2766.19 equals net plus VAT.",
+    "Subtotal, tax and total were taken from the Net, VAT and Total columns of the CSV, which are repeated per row.",
+    "subtotal: value not found in the document text, marked uncertain"
+   ],
+   "ms": 4152,
+   "issues": [
+    {
+     "code": "low_confidence",
+     "sev": "warning",
+     "msg": "'subtotal' was extracted with low confidence (0.30).",
+     "field": "subtotal"
+    }
+   ],
+   "status": "needs_review"
+  },
+  "s": 5.54
+ },
+ "holdout_eu_1.csv": {
+  "http": 200,
+  "body": {
+   "file": "holdout_eu_1.csv",
+   "bytes": 318,
+   "file_type": "csv",
+   "source": "live",
+   "method": "llm",
+   "model": "claude-haiku-5-5",
+   "data": {
+    "invoice_number": "CG-5907-A",
+    "invoice_date": "2026-11-17",
+    "supplier_name": "Bengal Tech Solutions",
+    "customer_name": "Sunrise Clinic",
+    "subtotal": 1228.16,
+    "tax": 122.82,
+    "total": 1350.98,
+    "currency": "USD",
+    "line_items": [
+     {
+      "description": "Delivery charge",
+      "quantity": 12,
+      "unit_price": 76.62,
+      "amount": 919.44
+     },
+     {
+      "description": "Toner cartridge HP 26A",
+      "quantity": 2,
+      "unit_price": 154.36,
+      "amount": 308.72
+     }
+    ]
+   },
+   "confidence": {
+    "invoice_number": 0.95,
+    "invoice_date": 0.95,
+    "supplier_name": 0.95,
+    "customer_name": 0.95,
+    "subtotal": 0.95,
+    "tax": 0.95,
+    "total": 0.95,
+    "currency": 0.95
+   },
+   "evidence": {
+    "invoice_number": "CG-5907-A;2026-11-17;Bengal Tech Solutions;Sunrise Clinic;USD",
+    "invoice_date": "CG-5907-A;2026-11-17;Bengal Tech Solutions",
+    "supplier_name": "CG-5907-A;2026-11-17;Bengal Tech Solutions;Sunrise Clinic",
+    "customer_name": "Bengal Tech Solutions;Sunrise Clinic;USD",
+    "subtotal": "1.228,16;122,82;1.350,98",
+    "tax": "1.228,16;122,82;1.350,98",
+    "total": "1.228,16;122,82;1.350,98",
+    "currency": "Sunrise Clinic;USD;Delivery charge"
+   },
+   "notes": [
+    "Numbers use European format (comma decimal, period thousands separator); values were converted to plain decimals accordingly.",
+    "Currency column reads USD while amounts use European number formatting; the currency code was taken as printed but may warrant verification.",
+    "Line amounts, subtotal and total are consistent: 12 x 76.62 = 919.44, 2 x 154.36 = 308.72, sum 1228.16, plus VAT 122.82 = 1350.98.",
+    "Document is a CSV with the invoice header repeated on each line; header values were taken from the first row."
+   ],
+   "ms": 4546,
+   "issues": [],
+   "status": "processed"
+  },
+  "s": 6.06
+ },
+ "holdout_photo_0.jpg": {
+  "http": 200,
+  "body": {
+   "file": "holdout_photo_0.jpg",
+   "bytes": 468015,
+   "file_type": "jpeg",
+   "source": "live",
+   "method": "llm",
+   "model": "claude-haiku-5-5",
+   "data": {
+    "invoice_number": "INV-05200",
+    "invoice_date": "2026-01-02",
+    "supplier_name": "Initech Software",
+    "customer_name": "Green Valley School",
+    "subtotal": 11550.74,
+    "tax": 1732.61,
+    "total": 13283.35,
+    "currency": "USD",
+    "line_items": [
+     {
+      "description": "Software licence (annual)",
+      "quantity": 5,
+      "unit_price": 434.16,
+      "amount": 2170.8
+     },
+     {
+      "description": "Bandage roll 10cm",
+      "quantity": 2,
+      "unit_price": 355.69,
+      "amount": 711.38
+     },
+     {
+      "description": "Delivery charge",
+      "quantity": 12,
+      "unit_price": 334.87,
+      "amount": 4018.44
+     },
+     {
+      "description": "Consulting hours",
+      "quantity": 12,
+      "unit_price": 387.51,
+      "amount": 4650.12
+     }
+    ]
+   },
+   "confidence": {
+    "invoice_number": 0.95,
+    "invoice_date": 0.95,
+    "supplier_name": 0.95,
+    "customer_name": 0.95,
+    "subtotal": 0.95,
+    "tax": 0.95,
+    "total": 0.95,
+    "currency": 0.95
+   },
+   "evidence": {
+    "invoice_number": "Inv. No.: INV-05200",
+    "invoice_date": "Date of Issue: 02 Jan 2026",
+    "supplier_name": "Initech Software",
+    "customer_name": "BILLED TO Green Valley School",
+    "subtotal": "Total before tax $11,550.74",
+    "tax": "HST $1,732.61",
+    "total": "Balance Due USD $13,283.35",
+    "currency": "Balance Due USD"
+   },
+   "notes": [
+    "Source is a photo/scan; values read from image with OCR-style uncertainty but arithmetic checks out: line amounts, subtotal, HST (15%) and balance due all reconcile.",
+    "Line-item alignment of the Hrs and Rate columns to descriptions was inferred from row position; the 'Delivery charge' row shows 12 hours, which is unusual for a delivery charge.",
+    "Document header reads 'SERVICE INVOICE' and the supplier name is taken from the top heading."
+   ],
+   "ms": 5892,
+   "issues": [],
+   "status": "processed"
+  },
+  "s": 9.67
+ },
+ "holdout_photo_2.jpg": {
+  "http": 200,
+  "body": {
+   "file": "holdout_photo_2.jpg",
+   "bytes": 465555,
+   "file_type": "jpeg",
+   "source": "live",
+   "method": "llm",
+   "model": "claude-haiku-5-5",
+   "data": {
+    "invoice_number": "CG-5214-A",
+    "invoice_date": "2026-07-19",
+    "supplier_name": "Initech Software",
+    "customer_name": "Metro Health Partners",
+    "subtotal": 8448.8,
+    "tax": 1267.32,
+    "total": 9716.12,
+    "currency": "GBP",
+    "line_items": [
+     {
+      "description": "USB-C cable 2m",
+      "quantity": 1,
+      "unit_price": 446.34,
+      "amount": 446.34
+     },
+     {
+      "description": "Bandage roll 10cm",
+      "quantity": 12,
+      "unit_price": 355.58,
+      "amount": 4266.96
+     },
+     {
+      "description": "Office chair ergonomic",
+      "quantity": 25,
+      "unit_price": 149.42,
+      "amount": 3735.5
+     }
+    ]
+   },
+   "confidence": {
+    "invoice_number": 0.95,
+    "invoice_date": 0.95,
+    "supplier_name": 0.95,
+    "customer_name": 0.95,
+    "subtotal": 0.95,
+    "tax": 0.95,
+    "total": 0.95,
+    "currency": 0.95
+   },
+   "evidence": {
+    "invoice_number": "Inv. No.: CG-5214-A",
+    "invoice_date": "Date of Issue: 19 Jul 2026",
+    "supplier_name": "Initech Software",
+    "customer_name": "BILLED TO Metro Health Partners",
+    "subtotal": "Total before tax £8,448.80",
+    "tax": "HST £1,267.32",
+    "total": "Balance Due GBP £9,716.12",
+    "currency": "Balance Due GBP"
+   },
+   "notes": [
+    "Quantity column is headed 'Hrs' although the items are goods; values copied as printed.",
+    "Line amounts sum to 8448.80, matching the subtotal; 15% of subtotal equals the HST shown, and subtotal plus HST equals the balance due.",
+    "Document is a scan with slight skew; figures were read from OCR-quality text and the total was checked against the arithmetic above."
+   ],
+   "ms": 5437,
+   "issues": [],
+   "status": "processed"
+  },
+  "s": 9.07
+ },
+ "holdout_scan_1.pdf": {
+  "http": 200,
+  "body": {
+   "file": "holdout_scan_1.pdf",
+   "bytes": 456349,
+   "file_type": "pdf",
+   "pages": 1,
+   "source": "live",
+   "method": "llm",
+   "model": "claude-haiku-5-5",
+   "data": {
+    "invoice_number": "INV-05207",
+    "invoice_date": "2026-02-08",
+    "supplier_name": "Acme Office Supplies Ltd",
+    "customer_name": "Hillview Elderly Care",
+    "subtotal": 14040.33,
+    "tax": 1404.03,
+    "total": 15444.36,
+    "currency": "GBP",
+    "line_items": [
+     {
+      "description": "Bandage roll 10cm",
+      "quantity": 25,
+      "unit_price": 420.03,
+      "amount": 10500.75
+     },
+     {
+      "description": "Thermometer digital",
+      "quantity": 12,
+      "unit_price": 211.67,
+      "amount": 2540.04
+     },
+     {
+      "description": "Hand sanitiser 5L",
+      "quantity": 3,
+      "unit_price": 333.18,
+      "amount": 999.54
+     }
+    ]
+   },
+   "confidence": {
+    "invoice_number": 0.95,
+    "invoice_date": 0.4,
+    "supplier_name": 0.95,
+    "customer_name": 0.95,
+    "subtotal": 0.95,
+    "tax": 0.95,
+    "total": 0.95,
+    "currency": 0.95
+   },
+   "evidence": {
+    "invoice_number": "Number INV-05207",
+    "invoice_date": "Issued 08/02/2026",
+    "supplier_name": "Vendor Acme Office Supplies Ltd",
+    "customer_name": "Client Hillview Elderly Care",
+    "subtotal": "Net total £14,040.33",
+    "tax": "VAT (10%) £1,404.03",
+    "total": "Total payable £15,444.36",
+    "currency": "£14,040.33"
+   },
+   "notes": [
+    "Invoice date 08/02/2026 is ambiguous between DD/MM and MM/DD; read as 8 February 2026 given GBP currency and UK context.",
+    "Line item arithmetic, subtotal, VAT at 10%, and total all check out."
+   ],
+   "ms": 5300,
+   "issues": [
+    {
+     "code": "low_confidence",
+     "sev": "warning",
+     "msg": "'invoice_date' was extracted with low confidence (0.40).",
+     "field": "invoice_date"
+    }
+   ],
+   "status": "needs_review"
+  },
+  "s": 8.78
+ },
+ "holdout_scan_3.pdf": {
+  "http": 200,
+  "body": {
+   "file": "holdout_scan_3.pdf",
+   "bytes": 156324,
+   "file_type": "pdf",
+   "pages": 1,
+   "source": "live",
+   "method": "llm",
+   "model": "claude-haiku-5-5",
+   "data": {
+    "invoice_number": "CG-5221-A",
+    "invoice_date": "2026-06-18",
+    "supplier_name": "Northwind Traders",
+    "customer_name": "Sunrise Clinic",
+    "subtotal": 16052.92,
+    "tax": 802.65,
+    "total": 16855.57,
+    "currency": "EUR",
+    "line_items": [
+     {
+      "description": "USB-C cable 2m",
+      "quantity": 25,
+      "unit_price": 258.55,
+      "amount": 6463.75
+     },
+     {
+      "description": "Staff training session",
+      "quantity": 2,
+      "unit_price": 372.35,
+      "amount": 744.7
+     },
+     {
+      "description": "Nitrile gloves (100 pcs)",
+      "quantity": 25,
+      "unit_price": 299.93,
+      "amount": 7498.25
+     },
+     {
+      "description": "Printer paper A4 (box)",
+      "quantity": 3,
+      "unit_price": 448.74,
+      "amount": 1346.22
+     }
+    ]
+   },
+   "confidence": {
+    "invoice_number": 0.95,
+    "invoice_date": 0.95,
+    "supplier_name": 0.95,
+    "customer_name": 0.95,
+    "subtotal": 0.95,
+    "tax": 0.95,
+    "total": 0.95,
+    "currency": 0.95
+   },
+   "evidence": {
+    "invoice_number": "Number CG-5221-A",
+    "invoice_date": "Issued 18/06/2026",
+    "supplier_name": "Vendor Northwind Traders",
+    "customer_name": "Client Sunrise Clinic",
+    "subtotal": "Net total €16,052.92",
+    "tax": "VAT (5%) €802.65",
+    "total": "Total payable €16,855.57",
+    "currency": "€258.55"
+   },
+   "notes": [
+    "Line amounts, net total, VAT and total were checked and are arithmetically consistent.",
+    "Date read as day/month/year since day value 18 cannot be a month."
+   ],
+   "ms": 5014,
+   "issues": [],
+   "status": "processed"
+  },
+  "s": 7.77
+ }
+}
