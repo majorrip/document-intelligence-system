@@ -68,7 +68,7 @@ def _fake_client(payload: dict):
 
 
 def _payload(**fields):
-    base = {f: {"value": None, "confidence": "none", "evidence": None} for f in FIELDS}
+    base = {f: {"value": None, "confidence": "none", "evidence": ""} for f in FIELDS}
     base.update(fields)
     return {"fields": base, "line_items": [], "notes": []}
 
@@ -90,7 +90,7 @@ def test_llm_output_is_parsed_and_normalised(monkeypatch):
 
 def test_llm_hallucinated_value_is_flagged(monkeypatch):
     payload = _payload(invoice_number={"value": "ZZ-999", "confidence": "high", "evidence": "Invoice ZZ-999"},
-                       total={"value": 9999.0, "confidence": "high", "evidence": None})
+                       total={"value": 9999.0, "confidence": "high", "evidence": ""})
     monkeypatch.setattr(llm_mod, "_client", lambda: _fake_client(payload))
     out = llm_mod.extract_llm(DOC)
     assert out.confidence["invoice_number"] <= 0.3 and out.confidence["total"] <= 0.3
@@ -107,6 +107,23 @@ def test_falls_back_to_heuristic_when_llm_unavailable(monkeypatch, files):
     monkeypatch.setattr(llm_mod, "_client", boom)
     out = extract(parse_document(files["digital_pdf"], "digital.pdf"), "auto")
     assert out.method == "heuristic" and any("LLM unavailable" in n for n in out.notes)
+    assert out.llm_error == "connection error"
+
+
+def _union_params(node) -> int:
+    """Count schema nodes whose type is a list (e.g. ["string", "null"]), as the API does."""
+    if isinstance(node, dict):
+        own = 1 if isinstance(node.get("type"), list) else 0
+        return own + sum(_union_params(v) for v in node.values())
+    if isinstance(node, list):
+        return sum(_union_params(v) for v in node)
+    return 0
+
+
+def test_llm_schema_within_api_union_limit():
+    from app.extraction.schema import LLM_JSON_SCHEMA, MAX_UNION_PARAMS
+
+    assert _union_params(LLM_JSON_SCHEMA) == 12 <= MAX_UNION_PARAMS
 
 
 def test_long_documents_are_windowed():

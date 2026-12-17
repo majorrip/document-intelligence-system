@@ -12,14 +12,15 @@
 
 * Structured outputs (`output_config.format = json_schema`): the response must match
   `LLM_JSON_SCHEMA` in `backend/app/extraction/schema.py`. Each field is
-  `{value | null, confidence: high|medium|low|none, evidence | null}`, plus `line_items` and `notes`.
+  `{value | null, confidence: high|medium|low|none, evidence ("" when none)}`, plus `line_items` and `notes`.
+* The schema keeps 12 nullable parameters; the API rejects schemas with more than 16 (a test guards this).
 * The system prompt is cached (`cache_control: ephemeral`) since it is identical for every document.
 * After the call, every non-null value is **grounded**: the value or its evidence snippet must
   occur in the document text, otherwise confidence drops to ≤ 0.3, a note is added, and the
   validation step sends the document to review.
 * Long documents: the first 70% and last 30% of a 60,000-character window are sent (header and totals).
-* On API errors, refusals or invalid JSON the pipeline falls back to the deterministic extractor
-  and records why in the processing history.
+* On API errors, refusals or invalid JSON the pipeline falls back to the deterministic extractor,
+  logs the error, and records an `llm_fallback` event with the API error in the processing history.
 
 **System prompt** (verbatim from `backend/prompts/extraction_system.md`):
 
@@ -46,7 +47,7 @@ Rules (these matter more than completeness):
    absent or unreadable, return null with confidence "none". Do not calculate a missing subtotal
    or total from other numbers.
 2. For every field give "evidence": the exact short snippet of the document text you read the
-   value from (copied verbatim, max ~80 characters), or null.
+   value from (copied verbatim, max ~80 characters), or an empty string "" when the value is null.
 3. confidence: "high" when the value is clearly labelled and legible; "medium" when the label is
    implicit or the text is slightly garbled; "low" when you are unsure (e.g. OCR noise, ambiguous
    day/month order, several candidate values); "none" when null.
