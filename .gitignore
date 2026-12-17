@@ -7,5 +7,4 @@ data/
 node_modules/
 .next/
 frontend/out/
-eval/results_holdout_firstlook/details_*.json
 *.part

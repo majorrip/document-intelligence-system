@@ -1,6 +1,12 @@
 """OCR with image clean-up for poor-quality scans and photos."""
 import io
 import logging
+import os
+
+# Tesseract is multi-threaded via OpenMP. We parallelise across pages instead, so each
+# process must stay single-threaded or N pages x N threads thrash the CPU (measured: a
+# 1-second page took >10 minutes with 4 parallel 4-thread processes).
+os.environ.setdefault("OMP_THREAD_LIMIT", "1")
 
 import cv2
 import numpy as np
@@ -79,7 +85,8 @@ def ocr_image(img: Image.Image) -> tuple[str, float]:
     """Return (text, mean word confidence 0-100)."""
     s = get_settings()
     processed = preprocess(img)
-    data = pytesseract.image_to_data(processed, lang=s.ocr_lang, config="--oem 1 --psm 4", output_type=pytesseract.Output.DICT)
+    data = pytesseract.image_to_data(processed, lang=s.ocr_lang, config="--oem 1 --psm 4",
+                                     output_type=pytesseract.Output.DICT, timeout=s.ocr_page_timeout_s)
     words, confs = [], []
     for i, word in enumerate(data["text"]):
         if not word.strip():

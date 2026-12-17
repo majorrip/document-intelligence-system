@@ -1,0 +1,28 @@
+flowchart TB
+    U([Reviewer / browser]) -->|HTTPS| FE[Next.js UI<br/>upload · progress · review · search]
+    FE -->|server-side proxy<br/>adds X-API-Key| API[FastAPI<br/>REST API]
+    C([Other systems]) -->|REST + X-API-Key| API
+    API -->|stream file, sniff type,<br/>size limit, sha256| FS[(File storage<br/>/data/uploads)]
+    API -->|insert document row| PG[(PostgreSQL 16<br/>+ pgvector)]
+    API -->|enqueue job| R[(Redis<br/>RQ queue)]
+    R --> W1[Worker 1]
+    R --> W2[Worker N]
+    subgraph Worker pipeline
+      direction LR
+      D[Detect type<br/>magic bytes] --> P{Route}
+      P -->|PDF| PDF[PyMuPDF text layer<br/>per-page OCR fallback]
+      P -->|JPG/PNG/TIFF| IMG[OpenCV clean-up<br/>deskew · denoise · binarise]
+      IMG --> OCR[Tesseract OCR<br/>parallel per page]
+      PDF -.scanned pages.-> OCR
+      P -->|XLSX/XLS/CSV| SS[pandas · openpyxl · xlrd<br/>all sheets, table detection]
+      PDF --> X
+      OCR --> X
+      SS --> X
+      X[Extraction<br/>Claude structured output<br/>or deterministic parser] --> G[Grounding check<br/>value must appear in text]
+      G --> V[Validation rules<br/>totals · line items · dates ·<br/>duplicates · confidence]
+      V --> E[Chunk + embed]
+    end
+    W1 -.runs.-> D
+    E -->|pages, extraction version,<br/>issues, events, vectors| PG
+    X <-->|HTTPS| LLM[[Anthropic API<br/>claude-opus-5-5]]
+    API -->|keyword: tsvector<br/>semantic: HNSW cosine<br/>hybrid: RRF| PG

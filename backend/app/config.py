@@ -27,6 +27,7 @@ class Settings(BaseSettings):
     ocr_dpi: int = 300
     min_text_chars_per_page: int = 25  # below this a PDF page is treated as scanned
     ocr_workers: int = 4
+    ocr_page_timeout_s: int = 120  # a single pathological page cannot block a worker forever
 
     # Extraction
     extractor: str = "auto"  # auto | llm | heuristic

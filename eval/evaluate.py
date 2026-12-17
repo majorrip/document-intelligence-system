@@ -24,7 +24,7 @@ from app.extraction.pipeline import extract  # noqa: E402
 from app.extraction.schema import FIELDS  # noqa: E402
 from app.processing.router import parse_document  # noqa: E402
 from app.processing.types import ProcessingError  # noqa: E402
-from app.validation.rules import DuplicateCandidate, duplicate_key, validate  # noqa: E402
+from app.validation.rules import DuplicateCandidate, duplicate_key, needs_review, validate  # noqa: E402
 
 
 def norm_text(v) -> str:
@@ -80,7 +80,7 @@ def main():
             issues = validate(res.data, res.confidence, dups)
             row.update(status="ok", parse_s=round(t_parse, 3), pages=len(parsed.pages), ocr_pages=parsed.ocr_pages,
                        ocr_conf=parsed.ocr_confidence, method=res.method, data=res.data.model_dump(), confidence=res.confidence,
-                       issues=[i.code for i in issues], error_issues=[i.code for i in issues if i.severity == "error"])
+                       issues=[i.code for i in issues], error_issues=[i.code for i in issues if i.severity == "error"], needs_review=needs_review(issues))
         except ProcessingError as e:
             row.update(status="failed", error_code=e.code, error=e.message)
         except Exception as e:  # unexpected crash: counts as a failure of the system
@@ -121,6 +121,9 @@ def main():
     caught = [r for r in planted if r["status"] == "ok" and set(labels[r["file"]]["expected_issues"]) <= set(r["issues"])]
     clean = [r for r in docs if not labels[r["file"]]["expected_issues"] and r["status"] == "ok"]
     false_alarm = [r for r in clean if r["error_issues"]]
+    wrong = [r for r in docs if r["status"] == "ok" and not all(r["field_results"].values())]
+    wrong_flagged = [r for r in wrong if r["needs_review"]]
+    clean_correct = [r for r in clean if all(r["field_results"].values())]
     times = [r["total_s"] for r in docs if r["status"] == "ok"]
     by_cat_time = defaultdict(list)
     for r in docs:
@@ -144,6 +147,8 @@ def main():
         "documents_all_fields_correct": f"{exact_docs}/{len(docs)}",
         "validation_planted_errors_caught": f"{len(caught)}/{len(planted)}",
         "validation_false_error_rate_on_clean_docs": f"{len(false_alarm)}/{len(clean)}",
+        "incorrect_extractions_routed_to_review": f"{len(wrong_flagged)}/{len(wrong)}",
+        "correct_clean_docs_auto_approved": f"{sum(not r['needs_review'] for r in clean_correct)}/{len(clean_correct)}",
         "processing_time_s": {
             "mean": round(statistics.mean(times), 3), "median": round(statistics.median(times), 3),
             "p95": round(sorted(times)[max(0, int(len(times) * 0.95) - 1)], 3), "max": round(max(times), 3),

@@ -1,0 +1,26 @@
+{
+  "machine": "Linux x86_64, 4 CPUs",
+  "ocr_workers": 4,
+  "digital_1000_pages": {
+    "pages": 1001,
+    "ocr_pages": 0,
+    "parse_s": 0.72,
+    "extract_s": 1.47,
+    "total_s": 2.19,
+    "pages_per_s": 457.6,
+    "line_items": 47994,
+    "total_found": 599925.0,
+    "expected_total": 599925.0
+  },
+  "scanned_50_pages": {
+    "pages": 50,
+    "ocr_pages": 50,
+    "parse_s": 19.07,
+    "extract_s": 0.06,
+    "total_s": 19.13,
+    "pages_per_s": 2.6,
+    "line_items": 2100,
+    "total_found": null
+  },
+  "peak_rss_mb": 518.4
+}

@@ -1,0 +1,86 @@
+erDiagram
+    documents ||--o{ document_pages : "has"
+    documents ||--o{ extractions : "versions"
+    documents ||--o{ validation_issues : "has"
+    documents ||--o{ processing_events : "history"
+    documents ||--o{ document_chunks : "embeddings"
+    extractions ||--o{ validation_issues : "produced"
+
+    documents {
+        uuid id PK
+        varchar filename
+        varchar file_type "pdf|image|xlsx|xls|csv"
+        varchar mime_type
+        bigint size_bytes
+        varchar sha256 "exact-file duplicates"
+        varchar storage_path
+        varchar status "queued|processing|completed|needs_review|failed"
+        text error
+        int attempts
+        int page_count
+        int ocr_pages
+        float ocr_confidence
+        varchar extraction_method "llm|heuristic|spreadsheet|manual"
+        int processing_ms
+        bool needs_review
+        varchar invoice_number "denormalised from current extraction"
+        date invoice_date
+        varchar supplier_name "trigram index"
+        varchar customer_name
+        numeric total
+        varchar currency
+        varchar duplicate_key "sha256(supplier|invoice_no)"
+        text full_text
+        tsvector search_tsv "generated, GIN index"
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    document_pages {
+        bigint id PK
+        uuid document_id FK
+        int page_no
+        varchar label "sheet name"
+        varchar method "text|ocr|table"
+        text text
+        float ocr_confidence
+    }
+    extractions {
+        bigint id PK
+        uuid document_id FK
+        int version
+        varchar source "llm|heuristic|spreadsheet|manual"
+        varchar model
+        jsonb data "invoice JSON incl. line_items"
+        jsonb confidence "per field 0..1"
+        bool is_current "unique per document"
+        varchar corrected_by
+        jsonb changes "field: old/new"
+        timestamptz created_at
+    }
+    validation_issues {
+        bigint id PK
+        uuid document_id FK
+        bigint extraction_id FK
+        varchar code
+        varchar severity "error|warning"
+        varchar field
+        text message
+        jsonb details
+    }
+    processing_events {
+        bigint id PK
+        uuid document_id FK
+        varchar event "uploaded|processing_started|parsed|extracted|validated|indexed|completed|failed|corrected|reprocess_requested"
+        jsonb detail
+        int duration_ms
+        timestamptz created_at
+    }
+    document_chunks {
+        bigint id PK
+        uuid document_id FK
+        int page_no
+        int chunk_no
+        text text
+        varchar embedder
+        vector embedding "384-d, HNSW cosine"
+    }
