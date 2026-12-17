@@ -20,7 +20,7 @@ Rules (these matter more than completeness):
    absent or unreadable, return null with confidence "none". Do not calculate a missing subtotal
    or total from other numbers.
 2. For every field give "evidence": the exact short snippet of the document text you read the
-   value from (copied verbatim, max ~80 characters), or null.
+   value from (copied verbatim, max ~80 characters), or an empty string "" when the value is null.
 3. confidence: "high" when the value is clearly labelled and legible; "medium" when the label is
    implicit or the text is slightly garbled; "low" when you are unsure (e.g. OCR noise, ambiguous
    day/month order, several candidate values); "none" when null.

@@ -30,10 +30,13 @@ class ExtractionOutput(BaseModel):
     method: str  # llm | heuristic | spreadsheet
     model: str | None = None
     notes: list[str] = Field(default_factory=list)
+    llm_error: str | None = None  # set when the LLM was tried and failed, so the fallback is visible
 
 
-# JSON schema sent to the LLM (structured outputs). Every field is nullable so the
-# model is never forced to invent a value.
+# JSON schema sent to the LLM (structured outputs). Every value is nullable so the
+# model is never forced to invent one. Keep the number of union-type parameters
+# (each _nullable) at 16 or fewer: the Claude API rejects larger schemas with a 400.
+MAX_UNION_PARAMS = 16
 def _nullable(t: str) -> dict:
     return {"type": [t, "null"]}
 
@@ -55,7 +58,9 @@ LLM_JSON_SCHEMA = {
                     "properties": {
                         "value": _nullable("number") if f in ("subtotal", "tax", "total") else _nullable("string"),
                         "confidence": {"type": "string", "enum": ["high", "medium", "low", "none"]},
-                        "evidence": _nullable("string"),
+                        # plain string ("" when none): the API allows at most 16 union-type
+                        # (nullable) parameters per schema; nullable evidence pushed us to 20
+                        "evidence": {"type": "string"},
                     },
                 }
                 for f in FIELDS
