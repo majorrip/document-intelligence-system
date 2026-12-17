@@ -5,8 +5,10 @@
 **Where:** `backend/app/extraction/llm.py`, invoice field extraction only. Everything else
 (OCR, parsing, validation, search, duplicate detection) is deterministic code.
 
-**Model:** Anthropic `claude-opus-5-5` through the official `anthropic` Python SDK, effort `low`
-(extraction is a simple task), configurable with `ANTHROPIC_MODEL` / `ANTHROPIC_EFFORT`.
+**Model:** Anthropic `claude-haiku-5-5` through the official `anthropic` Python SDK, effort `low`.
+Haiku was chosen to keep API cost low (about $0.10 / $0.50 per million input / output tokens for
+prompts under 100K tokens); invoice field extraction is a simple, well-constrained task. Switch to a
+larger model with `ANTHROPIC_MODEL` (e.g. `claude-sonnet-5-5`) and tune `ANTHROPIC_EFFORT` if needed.
 
 **How the output is constrained**
 

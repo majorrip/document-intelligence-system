@@ -61,10 +61,17 @@ def test_nothing_invented_from_empty_text():
     assert all(getattr(out.data, f) is None for f in FIELDS) and out.data.line_items == []
 
 
+SENT: dict = {}
+
+
 def _fake_client(payload: dict):
     msg = SimpleNamespace(stop_reason="end_turn", model="claude-test",
                           content=[SimpleNamespace(type="text", text=json.dumps(payload))])
-    return SimpleNamespace(messages=SimpleNamespace(create=lambda **kw: msg))
+
+    def create(**kw):
+        SENT.clear(); SENT.update(kw)
+        return msg
+    return SimpleNamespace(messages=SimpleNamespace(create=create))
 
 
 def _payload(**fields):
@@ -86,6 +93,9 @@ def test_llm_output_is_parsed_and_normalised(monkeypatch):
     assert out.method == "llm" and out.data.invoice_number == "A-77" and out.data.total == 1250.0
     assert out.data.currency == "USD" and out.confidence["invoice_number"] == 0.95
     assert out.data.supplier_name is None and out.confidence["supplier_name"] == 0.0
+    # default model is Haiku (lowest cost), at low effort, with the schema-constrained output
+    assert SENT["model"] == "claude-haiku-5-5"
+    assert SENT["output_config"]["effort"] == "low" and SENT["output_config"]["format"]["type"] == "json_schema"
 
 
 def test_llm_hallucinated_value_is_flagged(monkeypatch):
