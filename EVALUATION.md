@@ -136,3 +136,28 @@ Not measured: Claude latency per document (no API key in the build environment).
 | Validation (`test_validation.py`) | 12 | every rule, tolerances, duplicates |
 | API (`test_api.py`) | 18 | upload → result, failure visibility, 415/413, partial batches, duplicates, filters, all search modes, SQL-injection-style input, corrections with versioning and re-validation, reprocess one / all failed, API key |
 | Search embeddings (`test_embeddings.py`) | 2 | similarity ordering, chunking |
+
+## Known limitations (detail)
+
+* **Claude extraction is not measured.** Every number above comes from `--extractor heuristic`,
+  because no API key was available where the evaluation ran. The Claude path is covered by unit
+  tests with a mocked API. To measure it:
+  `ANTHROPIC_API_KEY=... python eval/evaluate.py --extractor llm --out eval/results_llm`.
+* **Default model.** Claude Haiku 5.5 (`claude-haiku-5-5`, effort `low`) keeps API cost low. Set
+  `ANTHROPIC_MODEL=claude-sonnet-5-5` if it is not accurate enough on hard scans.
+* **Schema-limit bug, fixed.** The first structured-output schema had 20 nullable parameters, above
+  the API limit of 16, so Claude calls were rejected and the app quietly fell back to the heuristic
+  extractor. Fixed in PR #1 (12 parameters, guarded by a test); fallbacks are now logged as errors
+  and recorded as an `llm_fallback` event.
+* **Synthetic data.** `scripts/generate_dataset.py` builds 30 documents plus a 16-document held-out
+  set with unseen layouts. A few hundred real, labelled invoices would be the next step.
+* **Live demo scope.** atifkarim.xyz/document-intelligence sends a document straight to Claude Haiku
+  through a rate-limited PHP endpoint. It does not run Tesseract, Redis workers, PostgreSQL,
+  validation history or search; use the Docker setup for the full system.
+* **One file = one invoice.** Multi-invoice PDFs would need boundary detection and splitting.
+* **Long documents.** Only the first and last parts go to the LLM (header and totals); middle line
+  items come from the deterministic parser.
+* **Search fallback.** The hashed n-gram embedder matches fuzzy and partial text but not synonyms;
+  the bge-small model (Docker default) does.
+* **OCR language.** English only (`OCR_LANG`); Bangla would need `tesseract-ocr-ben`.
+* **Frontend image.** Not built in the original environment; `next build` passes and CI builds it.
