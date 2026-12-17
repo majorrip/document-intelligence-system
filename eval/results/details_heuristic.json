@@ -33,14 +33,14 @@
     "status": "failed",
     "error_code": "corrupted_file",
     "error": "Could not open PDF: Failed to open file 'eval/dataset/corrupt_truncated.pdf' as type pdf.",
-    "total_s": 0.002
+    "total_s": 0.004
   },
   {
     "file": "digital_l0_0.pdf",
     "category": "digital_pdf",
     "expect_failure": false,
     "status": "ok",
-    "parse_s": 0.004,
+    "parse_s": 0.007,
     "pages": 1,
     "ocr_pages": 0,
     "ocr_conf": null,
@@ -89,7 +89,8 @@
       "low_confidence"
     ],
     "error_issues": [],
-    "total_s": 0.007,
+    "needs_review": true,
+    "total_s": 0.009,
     "field_results": {
       "invoice_number": true,
       "invoice_date": true,
@@ -148,6 +149,7 @@
     },
     "issues": [],
     "error_issues": [],
+    "needs_review": false,
     "total_s": 0.002,
     "field_results": {
       "invoice_number": true,
@@ -231,6 +233,7 @@
     },
     "issues": [],
     "error_issues": [],
+    "needs_review": false,
     "total_s": 0.002,
     "field_results": {
       "invoice_number": true,
@@ -302,6 +305,7 @@
     },
     "issues": [],
     "error_issues": [],
+    "needs_review": false,
     "total_s": 0.002,
     "field_results": {
       "invoice_number": true,
@@ -385,6 +389,7 @@
     },
     "issues": [],
     "error_issues": [],
+    "needs_review": false,
     "total_s": 0.002,
     "field_results": {
       "invoice_number": true,
@@ -456,6 +461,7 @@
     },
     "issues": [],
     "error_issues": [],
+    "needs_review": false,
     "total_s": 0.002,
     "field_results": {
       "invoice_number": true,
@@ -521,6 +527,7 @@
     },
     "issues": [],
     "error_issues": [],
+    "needs_review": false,
     "total_s": 0.002,
     "field_results": {
       "invoice_number": true,
@@ -604,6 +611,7 @@
     },
     "issues": [],
     "error_issues": [],
+    "needs_review": false,
     "total_s": 0.002,
     "field_results": {
       "invoice_number": true,
@@ -891,6 +899,7 @@
     },
     "issues": [],
     "error_issues": [],
+    "needs_review": false,
     "total_s": 0.004,
     "field_results": {
       "invoice_number": true,
@@ -960,6 +969,7 @@
     "error_issues": [
       "duplicate_invoice"
     ],
+    "needs_review": true,
     "total_s": 0.002,
     "field_results": {
       "invoice_number": true,
@@ -1041,6 +1051,7 @@
     "error_issues": [
       "line_items_sum_mismatch"
     ],
+    "needs_review": true,
     "total_s": 0.002,
     "field_results": {
       "invoice_number": true,
@@ -1059,7 +1070,7 @@
     "category": "planted_error",
     "expect_failure": false,
     "status": "ok",
-    "parse_s": 0.002,
+    "parse_s": 0.001,
     "pages": 1,
     "ocr_pages": 0,
     "ocr_conf": null,
@@ -1104,6 +1115,7 @@
     "error_issues": [
       "missing_field"
     ],
+    "needs_review": true,
     "total_s": 0.002,
     "field_results": {
       "invoice_number": true,
@@ -1173,6 +1185,7 @@
     "error_issues": [
       "total_mismatch"
     ],
+    "needs_review": true,
     "total_s": 0.002,
     "field_results": {
       "invoice_number": true,
@@ -1244,6 +1257,7 @@
     },
     "issues": [],
     "error_issues": [],
+    "needs_review": false,
     "total_s": 0.004,
     "field_results": {
       "invoice_number": true,
@@ -1327,6 +1341,7 @@
     },
     "issues": [],
     "error_issues": [],
+    "needs_review": false,
     "total_s": 0.002,
     "field_results": {
       "invoice_number": true,
@@ -1345,7 +1360,7 @@
     "category": "image",
     "expect_failure": false,
     "status": "ok",
-    "parse_s": 0.334,
+    "parse_s": 0.355,
     "pages": 1,
     "ocr_pages": 1,
     "ocr_conf": 93.8,
@@ -1392,7 +1407,8 @@
     },
     "issues": [],
     "error_issues": [],
-    "total_s": 0.335,
+    "needs_review": false,
+    "total_s": 0.356,
     "field_results": {
       "invoice_number": true,
       "invoice_date": true,
@@ -1410,7 +1426,7 @@
     "category": "image",
     "expect_failure": false,
     "status": "ok",
-    "parse_s": 0.33,
+    "parse_s": 0.317,
     "pages": 1,
     "ocr_pages": 1,
     "ocr_conf": 94.1,
@@ -1463,7 +1479,8 @@
     },
     "issues": [],
     "error_issues": [],
-    "total_s": 0.331,
+    "needs_review": false,
+    "total_s": 0.317,
     "field_results": {
       "invoice_number": true,
       "invoice_date": true,
@@ -1481,7 +1498,7 @@
     "category": "image",
     "expect_failure": false,
     "status": "ok",
-    "parse_s": 0.361,
+    "parse_s": 0.347,
     "pages": 1,
     "ocr_pages": 1,
     "ocr_conf": 93.9,
@@ -1528,7 +1545,8 @@
     },
     "issues": [],
     "error_issues": [],
-    "total_s": 0.361,
+    "needs_review": false,
+    "total_s": 0.348,
     "field_results": {
       "invoice_number": true,
       "invoice_date": true,
@@ -1546,7 +1564,7 @@
     "category": "image",
     "expect_failure": false,
     "status": "ok",
-    "parse_s": 0.335,
+    "parse_s": 0.334,
     "pages": 1,
     "ocr_pages": 1,
     "ocr_conf": 93.0,
@@ -1611,7 +1629,8 @@
     },
     "issues": [],
     "error_issues": [],
-    "total_s": 0.336,
+    "needs_review": false,
+    "total_s": 0.335,
     "field_results": {
       "invoice_number": true,
       "invoice_date": true,
@@ -1629,7 +1648,7 @@
     "category": "image",
     "expect_failure": false,
     "status": "ok",
-    "parse_s": 0.563,
+    "parse_s": 0.567,
     "pages": 1,
     "ocr_pages": 1,
     "ocr_conf": 81.6,
@@ -1637,7 +1656,7 @@
     "data": {
       "invoice_number": "CG-1105-A",
       "invoice_date": "2026-02-24",
-      "supplier_name": "Description",
+      "supplier_name": "Monthly cleaning service",
       "customer_name": "Green Vatley Schoo!",
       "subtotal": 1972.89,
       "tax": null,
@@ -1689,7 +1708,8 @@
     "error_issues": [
       "total_mismatch"
     ],
-    "total_s": 0.564,
+    "needs_review": true,
+    "total_s": 0.568,
     "field_results": {
       "invoice_number": true,
       "invoice_date": true,
@@ -1707,7 +1727,7 @@
     "category": "scanned_pdf",
     "expect_failure": false,
     "status": "ok",
-    "parse_s": 1.01,
+    "parse_s": 1.008,
     "pages": 1,
     "ocr_pages": 1,
     "ocr_conf": 92.6,
@@ -1766,7 +1786,8 @@
     },
     "issues": [],
     "error_issues": [],
-    "total_s": 1.011,
+    "needs_review": false,
+    "total_s": 1.009,
     "field_results": {
       "invoice_number": true,
       "invoice_date": true,
@@ -1784,7 +1805,7 @@
     "category": "scanned_pdf",
     "expect_failure": false,
     "status": "ok",
-    "parse_s": 1.018,
+    "parse_s": 1.042,
     "pages": 1,
     "ocr_pages": 1,
     "ocr_conf": 94.3,
@@ -1849,7 +1870,8 @@
     },
     "issues": [],
     "error_issues": [],
-    "total_s": 1.018,
+    "needs_review": false,
+    "total_s": 1.043,
     "field_results": {
       "invoice_number": true,
       "invoice_date": true,
@@ -1867,7 +1889,7 @@
     "category": "scanned_pdf",
     "expect_failure": false,
     "status": "ok",
-    "parse_s": 1.998,
+    "parse_s": 2.038,
     "pages": 1,
     "ocr_pages": 1,
     "ocr_conf": 85.8,
@@ -1930,7 +1952,8 @@
     "error_issues": [
       "missing_field"
     ],
-    "total_s": 1.998,
+    "needs_review": true,
+    "total_s": 2.04,
     "field_results": {
       "invoice_number": false,
       "invoice_date": true,
@@ -1948,7 +1971,7 @@
     "category": "xlsx",
     "expect_failure": false,
     "status": "ok",
-    "parse_s": 0.049,
+    "parse_s": 0.068,
     "pages": 1,
     "ocr_pages": 0,
     "ocr_conf": null,
@@ -2013,7 +2036,8 @@
     },
     "issues": [],
     "error_issues": [],
-    "total_s": 0.05,
+    "needs_review": false,
+    "total_s": 0.069,
     "field_results": {
       "invoice_number": true,
       "invoice_date": true,
@@ -2031,7 +2055,7 @@
     "category": "xlsx",
     "expect_failure": false,
     "status": "ok",
-    "parse_s": 0.004,
+    "parse_s": 0.005,
     "pages": 2,
     "ocr_pages": 0,
     "ocr_conf": null,
@@ -2096,6 +2120,7 @@
     },
     "issues": [],
     "error_issues": [],
+    "needs_review": false,
     "total_s": 0.005,
     "field_results": {
       "invoice_number": true,
@@ -2114,7 +2139,7 @@
     "category": "xls",
     "expect_failure": false,
     "status": "ok",
-    "parse_s": 0.005,
+    "parse_s": 0.007,
     "pages": 1,
     "ocr_pages": 0,
     "ocr_conf": null,
@@ -2167,7 +2192,8 @@
     },
     "issues": [],
     "error_issues": [],
-    "total_s": 0.006,
+    "needs_review": false,
+    "total_s": 0.008,
     "field_results": {
       "invoice_number": true,
       "invoice_date": true,

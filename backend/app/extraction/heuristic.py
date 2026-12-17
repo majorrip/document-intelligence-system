@@ -247,7 +247,7 @@ def extract_heuristic(doc: ParsedDocument) -> ExtractionOutput:
     else:
         for line in lines[:8]:
             c = _cells(line)[0] if _cells(line) else ""
-            if _valid_name(c) and not NOISE_NAME.search(c) and not find_dates(c) and not ANY_LABEL.match(c):
+            if _valid_name(c) and not NOISE_NAME.search(c) and not find_dates(c) and not ANY_LABEL.match(c) and not header_role(c):
                 data.supplier_name, conf["supplier_name"] = c, 0.6  # unlabelled letterhead: the usual layout
                 break
 
