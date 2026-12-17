@@ -35,7 +35,7 @@ def _squash(s: str) -> str:
 def _grounded(value, evidence: str | None, source: str) -> bool:
     """Is the value (or its evidence) really present in the document text?"""
     src = _squash(source)
-    if evidence and _squash(evidence) and _squash(evidence)[:60] in src:
+    if evidence and evidence.strip() and _squash(evidence) and _squash(evidence)[:60] in src:
         return True
     if value is None:
         return True

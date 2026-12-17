@@ -25,7 +25,8 @@ def extract(doc: ParsedDocument, mode: str | None = None) -> ExtractionOutput:
     except LLMUnavailable as e:
         if mode == "llm":
             raise
-        log.warning("LLM extraction unavailable (%s); falling back to heuristic extractor", e)
+        log.error("LLM extraction failed, falling back to heuristic extractor: %s", e)
         out = extract_heuristic(doc)
+        out.llm_error = str(e)[:1000]
         out.notes.append(f"LLM unavailable ({e}); used heuristic extractor.")
         return out

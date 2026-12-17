@@ -61,14 +61,21 @@ def test_nothing_invented_from_empty_text():
     assert all(getattr(out.data, f) is None for f in FIELDS) and out.data.line_items == []
 
 
+SENT: dict = {}
+
+
 def _fake_client(payload: dict):
     msg = SimpleNamespace(stop_reason="end_turn", model="claude-test",
                           content=[SimpleNamespace(type="text", text=json.dumps(payload))])
-    return SimpleNamespace(messages=SimpleNamespace(create=lambda **kw: msg))
+
+    def create(**kw):
+        SENT.clear(); SENT.update(kw)
+        return msg
+    return SimpleNamespace(messages=SimpleNamespace(create=create))
 
 
 def _payload(**fields):
-    base = {f: {"value": None, "confidence": "none", "evidence": None} for f in FIELDS}
+    base = {f: {"value": None, "confidence": "none", "evidence": ""} for f in FIELDS}
     base.update(fields)
     return {"fields": base, "line_items": [], "notes": []}
 
@@ -86,11 +93,14 @@ def test_llm_output_is_parsed_and_normalised(monkeypatch):
     assert out.method == "llm" and out.data.invoice_number == "A-77" and out.data.total == 1250.0
     assert out.data.currency == "USD" and out.confidence["invoice_number"] == 0.95
     assert out.data.supplier_name is None and out.confidence["supplier_name"] == 0.0
+    # default model is Haiku (lowest cost), at low effort, with the schema-constrained output
+    assert SENT["model"] == "claude-haiku-5-5"
+    assert SENT["output_config"]["effort"] == "low" and SENT["output_config"]["format"]["type"] == "json_schema"
 
 
 def test_llm_hallucinated_value_is_flagged(monkeypatch):
     payload = _payload(invoice_number={"value": "ZZ-999", "confidence": "high", "evidence": "Invoice ZZ-999"},
-                       total={"value": 9999.0, "confidence": "high", "evidence": None})
+                       total={"value": 9999.0, "confidence": "high", "evidence": ""})
     monkeypatch.setattr(llm_mod, "_client", lambda: _fake_client(payload))
     out = llm_mod.extract_llm(DOC)
     assert out.confidence["invoice_number"] <= 0.3 and out.confidence["total"] <= 0.3
@@ -107,6 +117,23 @@ def test_falls_back_to_heuristic_when_llm_unavailable(monkeypatch, files):
     monkeypatch.setattr(llm_mod, "_client", boom)
     out = extract(parse_document(files["digital_pdf"], "digital.pdf"), "auto")
     assert out.method == "heuristic" and any("LLM unavailable" in n for n in out.notes)
+    assert out.llm_error == "connection error"
+
+
+def _union_params(node) -> int:
+    """Count schema nodes whose type is a list (e.g. ["string", "null"]), as the API does."""
+    if isinstance(node, dict):
+        own = 1 if isinstance(node.get("type"), list) else 0
+        return own + sum(_union_params(v) for v in node.values())
+    if isinstance(node, list):
+        return sum(_union_params(v) for v in node)
+    return 0
+
+
+def test_llm_schema_within_api_union_limit():
+    from app.extraction.schema import LLM_JSON_SCHEMA, MAX_UNION_PARAMS
+
+    assert _union_params(LLM_JSON_SCHEMA) == 12 <= MAX_UNION_PARAMS
 
 
 def test_long_documents_are_windowed():

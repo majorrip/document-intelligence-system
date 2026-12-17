@@ -32,7 +32,7 @@ class Settings(BaseSettings):
     # Extraction
     extractor: str = "auto"  # auto | llm | heuristic
     anthropic_api_key: str | None = None
-    anthropic_model: str = "claude-opus-5-5"
+    anthropic_model: str = "claude-haiku-5-5"
     anthropic_effort: str = "low"  # low | medium | high (extraction is a simple task)
     llm_max_input_chars: int = 60000
     review_confidence_threshold: float = 0.6
