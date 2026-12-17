@@ -1,0 +1,43 @@
+{
+  "run_at": "2026-12-17T16:34:07+00:00",
+  "via": "https://atifkarim.xyz/document-intelligence/api.php",
+  "model": [
+    "claude-haiku-5-5"
+  ],
+  "documents": 30,
+  "scored_documents": 24,
+  "valid_documents_rejected_by_demo": [
+    "image_q1_4.tiff (unsupported)",
+    "sheet_legacy.xls (unsupported)"
+  ],
+  "corrupted_rejected": "4/4",
+  "field_accuracy_overall": 1.0,
+  "field_accuracy": {
+    "invoice_number": 1.0,
+    "invoice_date": 1.0,
+    "supplier_name": 1.0,
+    "customer_name": 1.0,
+    "subtotal": 1.0,
+    "tax": 1.0,
+    "total": 1.0,
+    "currency": 1.0
+  },
+  "field_accuracy_by_category": {
+    "csv": 1.0,
+    "digital_pdf": 1.0,
+    "image": 1.0,
+    "planted_error": 1.0,
+    "scanned_pdf": 1.0,
+    "xlsx": 1.0
+  },
+  "line_item_accuracy": 1.0,
+  "documents_all_fields_correct": "24/24",
+  "validation_planted_errors_caught": "3/3 (duplicate check not in demo)",
+  "validation_false_error_rate_on_clean_docs": "0/20",
+  "incorrect_extractions_routed_to_review": "0/0",
+  "request_time_s": {
+    "mean": 6.78,
+    "median": 6.13,
+    "max": 12.98
+  }
+}
