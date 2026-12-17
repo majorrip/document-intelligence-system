@@ -24,5 +24,5 @@ flowchart TB
     end
     W1 -.runs.-> D
     E -->|pages, extraction version,<br/>issues, events, vectors| PG
-    X <-->|HTTPS| LLM[[Anthropic API<br/>claude-opus-5-5]]
+    X <-->|HTTPS| LLM[[Anthropic API<br/>claude-haiku-5-5]]
     API -->|keyword: tsvector<br/>semantic: HNSW cosine<br/>hybrid: RRF| PG
