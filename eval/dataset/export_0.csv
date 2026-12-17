@@ -1,0 +1,5 @@
+invoice_number,invoice_date,supplier,customer,currency,description,quantity,unit_price,amount,subtotal,tax,total
+CG-1147-A,2026-05-27,Blue Harbor Foods,Hillview Elderly Care,EUR,Thermometer digital,5,293.89,1469.45,5459.04,1091.81,6550.85
+CG-1147-A,2026-05-27,Blue Harbor Foods,Hillview Elderly Care,EUR,Toner cartridge HP 26A,2,7.59,15.18,5459.04,1091.81,6550.85
+CG-1147-A,2026-05-27,Blue Harbor Foods,Hillview Elderly Care,EUR,Hand sanitiser 5L,25,122.41,3060.25,5459.04,1091.81,6550.85
+CG-1147-A,2026-05-27,Blue Harbor Foods,Hillview Elderly Care,EUR,Thermometer digital,3,304.72,914.16,5459.04,1091.81,6550.85

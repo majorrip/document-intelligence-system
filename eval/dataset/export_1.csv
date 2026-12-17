@@ -1,0 +1,7 @@
+invoice_number,invoice_date,supplier,customer,currency,description,quantity,unit_price,amount,subtotal,tax,total
+001154,2026-11-20,Northwind Traders,Metro Health Partners,USD,Nitrile gloves (100 pcs),3,141.63,424.89,4323.40,864.68,5188.08
+001154,2026-11-20,Northwind Traders,Metro Health Partners,USD,Disinfectant wipes,25,9.84,246.00,4323.40,864.68,5188.08
+001154,2026-11-20,Northwind Traders,Metro Health Partners,USD,Disinfectant wipes,1,369.31,369.31,4323.40,864.68,5188.08
+001154,2026-11-20,Northwind Traders,Metro Health Partners,USD,Software licence (annual),5,175.31,876.55,4323.40,864.68,5188.08
+001154,2026-11-20,Northwind Traders,Metro Health Partners,USD,Office chair ergonomic,1,262.50,262.50,4323.40,864.68,5188.08
+001154,2026-11-20,Northwind Traders,Metro Health Partners,USD,Office chair ergonomic,5,428.83,2144.15,4323.40,864.68,5188.08
