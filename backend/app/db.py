@@ -23,14 +23,24 @@ def get_db() -> Iterator[Session]:
         db.close()
 
 
+# Any fixed number: every process that starts (API workers, RQ workers) takes this lock first.
+INIT_LOCK_KEY = 0x646F63696E74  # "docint"
+
+
 def init_db() -> None:
-    """Create the extension, tables and indexes. Idempotent."""
+    """Create the extensions, tables and indexes. Idempotent and safe to run from many processes at once.
+
+    On a fresh database the API and the workers start together; without the lock they race on
+    CREATE EXTENSION / CREATE TABLE and all but one fail with a unique violation in the catalog.
+    The transaction-level advisory lock makes them run one after another, and the lock is released
+    when the transaction ends.
+    """
     from . import models  # noqa: F401  (register tables)
 
     with engine.begin() as conn:
+        conn.execute(text("SELECT pg_advisory_xact_lock(:k)"), {"k": INIT_LOCK_KEY})
         conn.execute(text("CREATE EXTENSION IF NOT EXISTS vector"))
         conn.execute(text("CREATE EXTENSION IF NOT EXISTS pg_trgm"))
-    Base.metadata.create_all(engine)
-    with engine.begin() as conn:
+        Base.metadata.create_all(conn)
         for stmt in models.EXTRA_DDL:
             conn.execute(text(stmt))

@@ -88,11 +88,18 @@ What I did myself / how the work was checked:
   by hand. The raw outputs are committed in `eval/results*/`.
 * Issues found by running the system rather than by reading code, and fixed: a wrong deskew angle
   (OpenCV coordinate order), Tesseract thread oversubscription on large scans, a too-loose
-  amount tolerance that hid a planted wrong total, RQ workers re-importing heavy libraries per job.
+  amount tolerance that hid a planted wrong total, RQ workers re-importing heavy libraries per job,
+  and a structured-output schema with 20 nullable parameters (the API allows 16), which made every
+  Claude call fail and fall back silently. That last one was found by running the live demo; the
+  fallback is now logged and recorded as an `llm_fallback` event.
+* Claude (Haiku) accuracy was measured by running every labelled file through the live demo, which
+  holds the API key: see `EVALUATION.md` section 1b.
 
 **Main prompts given to the assistant** (summarised):
 
 1. The full assessment brief (Tasks 1–7, deliverables, security/performance expectations) plus
    my proposed stack and 3-day plan, asking it to build the system.
 2. Instructions on evaluation honesty: report measured numbers only, keep a held-out set it did
-   not tune on, and state clearly what was not measured (Claude accuracy without an API key).
+   not tune on, and state clearly what was not measured.
+3. Follow-ups after review: switch the default model to Haiku to keep API cost low, fix the schema
+   limit, measure Claude through the live demo, and keep the README short.
