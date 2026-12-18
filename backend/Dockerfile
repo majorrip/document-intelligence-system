@@ -8,10 +8,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends python3 python3
 WORKDIR /app
 COPY requirements.txt requirements-dev.txt ./
 RUN pip install -r requirements-dev.txt
-# Pre-fetch the local embedding model so containers start offline (best effort).
+# Pre-fetch the local embedding model so containers start offline (best effort). It goes in a fixed
+# folder that the non-root app user owns (fastembed's default, /tmp/fastembed_cache, ends up owned by root).
+ENV FASTEMBED_CACHE_PATH=/opt/fastembed
 RUN python -c "from fastembed import TextEmbedding; TextEmbedding('BAAI/bge-small-en-v1.5')" || echo "embedding model not downloaded; hashed embeddings will be used"
 COPY . .
-RUN useradd --create-home --uid 10001 app && mkdir -p /data && chown -R app /data /app
+RUN useradd --create-home --uid 10001 app && mkdir -p /data /opt/fastembed && chown -R app /data /app /opt/fastembed
 USER app
 ENV DATA_DIR=/data
 EXPOSE 8000

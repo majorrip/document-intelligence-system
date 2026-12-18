@@ -6,6 +6,10 @@ searchable invoice data back through a REST API and a review UI.
 Built for the Care Guide AI Engineer assessment. Measured results are in
 [EVALUATION.md](EVALUATION.md); AI use is disclosed in [docs/AI_DISCLOSURE.md](docs/AI_DISCLOSURE.md).
 
+**Results:** Claude Haiku extracted 100% of fields correctly on the main set and 99.2% on unseen
+layouts; the offline fallback scores 97.6% and 87.5%. Try it in the browser:
+[live demo](https://atifkarim.xyz/document-intelligence/) (a lightweight version of this system).
+
 | Dashboard | Review and correct | Search |
 |---|---|---|
 | ![](docs/screenshots/dashboard.png) | ![](docs/screenshots/review.png) | ![](docs/screenshots/search.png) |
@@ -63,8 +67,9 @@ docker compose up --build
 * API + interactive docs: http://localhost:8000/docs
 * Services: `postgres` (pgvector), `redis`, `api`, `worker` ×2, `frontend`.
 
-Try it with the labelled samples: `python scripts/generate_dataset.py` (needs the dev
-requirements), then drag files from `eval/dataset/` onto the UI. A copy is already committed.
+Try it with the labelled samples already in the repo: drag files from `eval/dataset/` (30 files,
+including planted errors and corrupted files) or `eval/holdout/` (16 unseen layouts) onto the UI.
+Regenerate them with `python scripts/generate_dataset.py`.
 
 ### Local development
 
